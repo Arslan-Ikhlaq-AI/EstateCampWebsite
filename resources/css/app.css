@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../js';
+
+/*
+ * EstateCamp brand, kept in step with the app (EstateCamp/resources/css/app.css):
+ * navy and cyan with gold accents, Plus Jakarta Sans with Instrument Serif italic.
+ * The website wears it light: misty sky surfaces and frosted glass, with navy
+ * kept for text and the brighter blues for buttons.
+ */
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+    --text-sm: 0.9375rem;
+    --text-sm--line-height: calc(1.375 / 0.9375);
+
+    --color-brand-cyan: #1cb5e0;
+    --color-brand-navy: #000851;
+    --color-brand-ink: #0b72a8;
+    --color-brand-blue: #2554c7;
+    --color-brand-mist: #eef9fe;
+    --color-brand-sun: #f8e1a0;
+    --color-gold: #f5b415;
+    --color-gold-ink: #8a5a00;
+    --color-ring: #1cb5e0;
+
+    --animate-mark-rise: brand-mark-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-mark-pop: brand-mark-pop 0.6s 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+    @keyframes brand-mark-rise {
+        from {
+            transform: translateY(4px) scaleY(0.4);
+            opacity: 0;
+        }
+        to {
+            transform: none;
+            opacity: 1;
+        }
+    }
+
+    @keyframes brand-mark-pop {
+        from {
+            transform: scale(0);
+        }
+        to {
+            transform: scale(1);
+        }
+    }
+}
+
+/* Ink to bright blue: lighter than running down to navy, and white text reads across all of it. */
+@utility bg-brand-gradient {
+    background-image: linear-gradient(90deg, var(--color-brand-ink) 0%, var(--color-brand-blue) 100%);
+}
+
+/* Fine film grain: adds texture to dark sections and hides gradient banding. */
+@utility bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-white text-slate-900;
+    }
+}
