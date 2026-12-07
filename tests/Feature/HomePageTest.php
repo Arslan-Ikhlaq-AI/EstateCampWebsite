@@ -19,3 +19,11 @@ test('the home page sends people to the EstateCamp app to log in and get started
                 'terms' => 'https://app.estatecamp.test/terms',
             ]));
 });
+
+test('the home page links to https addresses when the proxy in front of it handles HTTPS', function () {
+    $this->withHeaders(['X-Forwarded-Proto' => 'https'])
+        ->get('/')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('ziggy.location', fn (string $location) => str_starts_with($location, 'https://')));
+});

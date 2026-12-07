@@ -22,6 +22,10 @@ export default defineConfig({
             'ziggy-js': resolve('vendor/tightenco/ziggy'),
         },
     },
+    ssr: {
+        // Bundle React, Inertia and the rest into bootstrap/ssr, so the SSR server runs without node_modules (as in the Docker image).
+        noExternal: true,
+    },
     server: {
         // The app's own Vite server takes 5173 when both run side by side.
         port: 5174,
