@@ -26,7 +26,7 @@ class AdminUserSeeder extends Seeder
      */
     public const ADMINS = [
         ['name' => 'Arslan Ikhlaq', 'email' => 'arslan@estatecamp.com'],
-        ['name' => 'Asnath', 'email' => 'asnath@estatecamp.com'],
+        ['name' => 'Hasnat', 'email' => 'hasnat@estatecamp.com'],
     ];
 
     /**

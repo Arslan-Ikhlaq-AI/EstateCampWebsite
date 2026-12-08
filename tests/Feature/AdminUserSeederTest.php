@@ -16,7 +16,7 @@ test('the team’s admins sign in with the starter password once seeded', functi
     $this->assertAuthenticated();
 })->with([
     'Arslan' => ['Arslan Ikhlaq', 'arslan@estatecamp.com'],
-    'Asnath' => ['Asnath', 'asnath@estatecamp.com'],
+    'Hasnat' => ['Hasnat', 'hasnat@estatecamp.com'],
 ]);
 
 test('seeding again leaves the accounts as they are, with any password an admin chose', function () {
@@ -35,7 +35,7 @@ test('on the live site seeding adds the admins and no sample demo requests', fun
 
     $this->artisan('db:seed', ['--force' => true])->assertSuccessful();
 
-    expect(User::query()->orderBy('email')->pluck('email')->all())->toBe(['arslan@estatecamp.com', 'asnath@estatecamp.com'])
+    expect(User::query()->orderBy('email')->pluck('email')->all())->toBe(['arslan@estatecamp.com', 'hasnat@estatecamp.com'])
         ->and(DemoRequest::count())->toBe(0);
 });
 
