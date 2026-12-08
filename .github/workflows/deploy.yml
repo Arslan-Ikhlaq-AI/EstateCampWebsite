@@ -1,0 +1,59 @@
+name: Build for deploy
+
+# Each push to main is tested, built for the cPanel server and published to the
+# production branch, with the browser bundle (public/build) committed in it.
+# The server then brings it in with: bash ~/estatecamp-website/deploy.sh
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: production-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      # vite.config.js points ziggy-js at the Composer package, so vendor comes first.
+      - run: composer install --no-interaction --no-progress --prefer-dist
+
+      - run: npm ci --no-audit --no-fund
+
+      # Only the browser bundle: shared hosting cannot keep the Inertia SSR server running.
+      - run: npx vite build
+
+      - name: Run the tests
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test --compact
+
+      - name: Publish to the production branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          message="Build of ${GITHUB_SHA::7}: $(git log -1 --format=%s "$GITHUB_SHA")"
+          git checkout --orphan production
+          git add --force public/build
+          git commit --quiet --message "$message"
+          git push --force origin production
