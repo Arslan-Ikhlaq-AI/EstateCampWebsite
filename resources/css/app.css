@@ -55,14 +55,8 @@
     --animate-quote-accept: quote-accept 8s ease-out infinite;
     --animate-float: float 5s ease-in-out infinite;
 
-    /* ECScout's radar: a record flaring as the sweep passes over it, once a turn. */
-    --animate-radar-blip: radar-blip 6s linear infinite;
-
-    /* ECScout's section: colour drifting across its sky, and its radar arriving. */
-    --animate-aurora: aurora 18s ease-in-out infinite alternate;
-    --animate-radar-in: radar-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-    --animate-ring-in: ring-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-    --animate-slide-in: slide-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    /* ECScout's notepad: a page turning over the top once its question is answered. */
+    --animate-page-flip: page-flip 0.8s cubic-bezier(0.55, 0, 0.45, 1) both;
 
     /* The product tour's scenes. */
     --animate-tour-ripple: tour-ripple 0.6s ease-out both;
@@ -328,53 +322,16 @@
         }
     }
 
-    @keyframes radar-blip {
-        0% {
+    @keyframes page-flip {
+        from {
+            transform: perspective(1400px) rotateX(0deg);
+        }
+        75% {
             opacity: 1;
-            transform: scale(1.9);
         }
-        22%,
-        100% {
-            opacity: 0.3;
-            transform: scale(1);
-        }
-    }
-
-    @keyframes aurora {
-        0% {
-            transform: translate3d(0, 0, 0) scale(1);
-        }
-        33% {
-            transform: translate3d(22%, -14%, 0) scale(1.18);
-        }
-        66% {
-            transform: translate3d(-16%, 16%, 0) scale(0.88);
-        }
-        100% {
-            transform: translate3d(12%, 10%, 0) scale(1.1);
-        }
-    }
-
-    @keyframes radar-in {
-        from {
+        to {
+            transform: perspective(1400px) rotateX(105deg);
             opacity: 0;
-            transform: scale(0.55) rotate(-40deg);
-            filter: blur(14px);
-        }
-    }
-
-    @keyframes ring-in {
-        from {
-            opacity: 0;
-            transform: scale(0.15);
-        }
-    }
-
-    @keyframes slide-in {
-        from {
-            opacity: 0;
-            transform: translateX(-32px);
-            filter: blur(6px);
         }
     }
 
