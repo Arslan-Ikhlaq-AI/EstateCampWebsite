@@ -1,5 +1,11 @@
-@props(['preheader' => null, 'footer' => null])
+@props(['preheader' => null, 'footer' => null, 'message' => null])
 {{-- The frame of every EstateCamp email: the logo, a white card, and a footer, in tables and inline styles so every mail client draws it the same. --}}
+{{-- The logo travels inside the email, so it shows even where a mail client holds back images from the web (Outlook, or Gmail's Spam folder). --}}
+@php
+    $logoSource = $message
+        ? $message->embed(public_path('images/brand/estatecamp-mark-email.png'))
+        : asset('images/brand/estatecamp-mark-email.png');
+@endphp
 <!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -25,7 +31,7 @@
                                 <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                                     <tr>
                                         <td style="vertical-align:middle; padding-right:10px;">
-                                            <img src="{{ asset('images/brand/estatecamp-mark.png') }}" width="40" height="40" alt="" style="display:block; border:0;">
+                                            <img src="{{ $logoSource }}" width="40" height="40" alt="EstateCamp" style="display:block; border:0;">
                                         </td>
                                         <td style="vertical-align:middle; font-family:'Plus Jakarta Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:-0.6px; color:#000851;">
                                             Estate<span style="font-family:'Instrument Serif', Georgia, 'Times New Roman', serif; font-style:italic; font-weight:400; font-size:27px; letter-spacing:0; color:#0b72a8;">Camp</span>

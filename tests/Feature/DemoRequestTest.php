@@ -84,6 +84,19 @@ test('everyone listed in the environment gets their own alert, and the requester
     ]);
 });
 
+test('the emails carry the logo inside them, so it shows where mail clients hold back images from the web', function () {
+    $demoRequest = DemoRequest::factory()->create();
+
+    Mail::to('omar@gulfbuilders.test')->send(new DemoRequestConfirmation($demoRequest));
+    Mail::to('sales@estatecamp.test')->send(new NewDemoRequestAlert($demoRequest));
+
+    $emails = Mail::mailer('array')->getSymfonyTransport()->messages()->map->getOriginalMessage();
+
+    expect($emails)->toHaveCount(2)->each(fn ($email) => $email
+        ->getHtmlBody()->toContain('src="cid:')->not->toContain('/images/brand/')
+        ->and(collect($email->value->getAttachments())->map->getFilename()->all())->toBe(['estatecamp-mark-email.png']));
+});
+
 test('the emails go out through the SMTP account saved in the admin panel', function () {
     Mail::fake();
     MailSetting::factory()->create();

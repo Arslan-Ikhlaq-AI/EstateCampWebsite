@@ -131,6 +131,12 @@ test('a test email says what the mail server answered when it fails', function (
         ->assertInertiaFlash('toast.message', 'The mail server refused the test: Expected response code "235" but got code "535", with message "535 Authentication failed".');
 });
 
+test('the site greets the mail server as its own domain', function () {
+    config(['app.url' => 'https://estatecamp.com']);
+
+    expect(MailSetting::factory()->make()->mailerConfig()['local_domain'])->toBe('estatecamp.com');
+});
+
 test('each kind of security connects the way the provider expects', function (SmtpEncryption $encryption, string $scheme, bool $autoTls) {
     $config = MailSetting::factory()->make(['encryption' => $encryption])->mailerConfig();
 

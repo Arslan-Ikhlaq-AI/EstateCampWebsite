@@ -92,9 +92,11 @@ class MailSetting extends Model
     }
 
     /**
-     * The account as a Laravel SMTP mailer's configuration.
+     * The account as a Laravel SMTP mailer's configuration. The site greets
+     * the mail server as its own domain rather than as [127.0.0.1], which
+     * receiving servers read as a sign of a misconfigured sender.
      *
-     * @return array{transport: string, scheme: string, host: string|null, port: int|null, username: string|null, password: string|null, timeout: int, auto_tls: bool, from: array{address: string|null, name: string}}
+     * @return array{transport: string, scheme: string, host: string|null, port: int|null, username: string|null, password: string|null, timeout: int, auto_tls: bool, local_domain: string, from: array{address: string|null, name: string}}
      */
     public function mailerConfig(): array
     {
@@ -107,6 +109,7 @@ class MailSetting extends Model
             'password' => $this->password,
             'timeout' => 15,
             'auto_tls' => $this->encryption !== SmtpEncryption::None,
+            'local_domain' => parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'localhost',
             'from' => [
                 'address' => $this->from_address,
                 'name' => $this->from_name ?: (string) config('app.name'),

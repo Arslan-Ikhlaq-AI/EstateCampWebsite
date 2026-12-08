@@ -5,7 +5,7 @@
         ['We answer your questions', 'On pricing, setting up your team and moving your records in.'],
     ];
 @endphp
-<x-mail.layout preheader="Thank you for booking a demo. Here is what happens next.">
+<x-mail.layout :message="$message" preheader="Thank you for booking a demo. Here is what happens next.">
     <h1 style="margin:0 0 10px; font-size:24px; line-height:1.3; font-weight:700; letter-spacing:-0.4px; color:#000851;">Thank you, {{ $firstName }}. Your demo request is in.</h1>
     <p style="margin:0 0 26px; color:#475569;">We will contact you at <strong style="color:#0f172a;">{{ $demoRequest->email }}</strong> or <strong style="color:#0f172a;">{{ $demoRequest->phone }}</strong> to arrange your demo.</p>
 

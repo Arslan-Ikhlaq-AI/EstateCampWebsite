@@ -1,4 +1,4 @@
-<x-mail.layout preheader="Your EstateCamp email settings work.">
+<x-mail.layout :message="$message" preheader="Your EstateCamp email settings work.">
     <span style="display:inline-block; padding:4px 12px; border-radius:999px; background-color:#e7f8ef; color:#047857; font-size:12px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase;">&#10003; Delivered</span>
     <h1 style="margin:18px 0 8px; font-size:24px; line-height:1.3; font-weight:700; letter-spacing:-0.4px; color:#000851;">Your email settings work</h1>
     <p style="margin:0 0 22px; color:#475569;">This test was sent from the EstateCamp admin panel. Demo request alerts and confirmations will go out the same way.</p>

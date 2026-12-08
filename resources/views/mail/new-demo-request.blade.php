@@ -9,7 +9,7 @@
         'Received' => e($receivedAt),
     ];
 @endphp
-<x-mail.layout :preheader="$demoRequest->name.' from '.$demoRequest->company.' booked a demo ('.$demoRequest->rooms->label().').'">
+<x-mail.layout :message="$message" :preheader="$demoRequest->name.' from '.$demoRequest->company.' booked a demo ('.$demoRequest->rooms->label().').'">
     <span style="display:inline-block; padding:4px 12px; border-radius:999px; background-color:#e6f6fc; color:#0b72a8; font-size:12px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase;">New demo request</span>
 
     <h1 style="margin:18px 0 6px; font-size:24px; line-height:1.3; font-weight:700; letter-spacing:-0.4px; color:#000851;">{{ $demoRequest->company }} wants a demo</h1>
