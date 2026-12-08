@@ -17,6 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // In production the site runs behind a proxy that handles HTTPS (Apache in front of the Docker container).
         $middleware->trustProxies(at: '*');
 
+        // The only people who sign in are the team, to the admin panel.
+        $middleware->redirectGuestsTo(fn () => route('admin.login'));
+        $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
+
         $middleware->web(append: [
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,

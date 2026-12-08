@@ -10,6 +10,11 @@
 #
 # The first run also writes .env with the production settings and a new app key.
 # Later runs keep .env as it is: edit it on the server to change a setting, then run this again.
+#
+# Once deployed, add the team's admin panel accounts (database/seeders/AdminUserSeeder.php).
+# Running it again later is safe: accounts already there are left as they are.
+#
+#   /opt/alt/php83/usr/bin/php artisan db:seed --force
 
 set -euo pipefail
 
@@ -28,11 +33,22 @@ APP_URL=https://estatecamp.com
 LOG_CHANNEL=daily
 LOG_LEVEL=warning
 
-# The site keeps nothing between requests, so it needs no database:
+# Demo requests and the admin panel's settings live in database/database.sqlite
+# (or set DB_CONNECTION=mysql and the DB_* settings for a cPanel MySQL database);
 # sessions live in the encrypted cookie and the cache on local disk.
+DB_CONNECTION=sqlite
 SESSION_DRIVER=cookie
 CACHE_STORE=file
 QUEUE_CONNECTION=sync
+
+# Who is emailed when someone books a demo, separated by commas.
+DEMO_REQUEST_NOTIFY_EMAILS=
+ESTATECAMP_TIMEZONE=Asia/Dubai
+
+# Until SMTP is saved in the admin panel (/admin/settings/mail), emails are only logged.
+MAIL_MAILER=log
+MAIL_FROM_ADDRESS=hello@estatecamp.com
+MAIL_FROM_NAME=EstateCamp
 
 # Shared hosting cannot keep the Inertia SSR server running, so pages are drawn in the browser.
 INERTIA_SSR_ENABLED=false
@@ -66,7 +82,7 @@ EOF
 }
 
 main() {
-    local app_dir site_host
+    local app_dir site_host is_first_deploy=false
 
     app_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
     cd "$app_dir"
@@ -82,6 +98,7 @@ main() {
         echo "→ Writing .env with the production settings"
         write_production_env
         "$PHP_BIN" artisan key:generate --force
+        is_first_deploy=true
     fi
 
     echo "→ Adding the server's rules to public/.htaccess"
@@ -92,7 +109,19 @@ main() {
     echo "→ Caching config, routes, views and events"
     "$PHP_BIN" artisan optimize
 
+    # SQLite is the default: its file sits in database/, which git leaves alone.
+    if ! grep -qE '^DB_CONNECTION=[^s]' .env; then
+        touch database/database.sqlite
+    fi
+
+    echo "→ Updating the database"
+    "$PHP_BIN" artisan migrate --force
+
     echo "✓ Deployed: $(git log -1 --format=%s)"
+
+    if [[ "$is_first_deploy" == true ]]; then
+        echo "→ Next, add the admin panel accounts: $PHP_BIN artisan db:seed --force"
+    fi
 }
 
 # One line, so bash has read all of it before git reset replaces this file.

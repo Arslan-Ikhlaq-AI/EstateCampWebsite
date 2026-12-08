@@ -1,5 +1,6 @@
 import { demoCompany, demoNavigation } from '@/lib/demo-dashboard';
 import { cn } from '@/lib/utils';
+import ScoutMark, { ScoutWordmark } from '@/Components/ScoutMark';
 import { Bell, Check, ChevronDown, Lock, Search } from 'lucide-react';
 import { useHot } from './Stage';
 
@@ -102,6 +103,28 @@ function SidebarItem({ title, icon: Icon, isActive, children }) {
     );
 }
 
+/**
+ * The top bar's way to ECScout, the AI assistant, as in the app.
+ */
+function AskScout() {
+    const isHot = useHot('ask-scout');
+
+    return (
+        <span
+            data-tour="ask-scout"
+            className={cn(
+                'flex h-8 items-center gap-2 rounded-full border border-brand-cyan/30 bg-linear-to-r from-brand-cyan/10 to-brand-blue/5 ps-1 pe-3 text-[11.5px] font-semibold text-brand-navy transition duration-200',
+                isHot && 'border-brand-cyan/60 ring-4 ring-brand-cyan/20',
+            )}
+        >
+            <ScoutMark className="size-6 rounded-full" />
+            <span>
+                Ask <ScoutWordmark />
+            </span>
+        </span>
+    );
+}
+
 function TopBar({ path }) {
     const { user } = demoCompany;
 
@@ -113,6 +136,7 @@ function TopBar({ path }) {
                 <kbd className="ms-auto rounded-md border border-slate-200 bg-white px-1.5 py-0.5 font-sans text-[10px] text-slate-500">⌘K</kbd>
             </div>
             <div className="flex items-center gap-2">
+                <AskScout />
                 <span className="flex h-8 items-center rounded-full border border-slate-200 px-2.5 text-[11px] font-semibold text-slate-600">EN</span>
                 <span className="relative grid size-8 place-items-center rounded-full border border-slate-200 text-slate-500">
                     <Bell className="size-3.5" />

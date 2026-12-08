@@ -1,9 +1,9 @@
 /**
- * What the product tour's screens show: the same demo company as the
- * dashboard preview (lib/demo-dashboard.js), on the same day. Contracts,
+ * What the product tour's screens show: the same demo company as
+ * lib/demo-dashboard.js, on the same day. Contracts,
  * clients, banks and the landlord follow the app's database/seeders; the
- * new contract, the new payment and the report totals are made up for the
- * tour. Every company and person here is fictional demo data.
+ * new contract, the new payment, the quotations and the chat are made up
+ * for the tour. Every company and person here is fictional demo data.
  */
 
 /**
@@ -90,55 +90,85 @@ export const tourNewPayment = {
 };
 
 /**
- * The income and expenditure report for the two periods the tour shows.
+ * The invoices past their due date on the tour's day, most owed first.
+ * They add up to the dashboard's overdue figure, and the café's is the one
+ * the payments scene settles.
+ *
+ * @type {Array<{ number: string, client: string, amount: number, daysLate: number, note?: string }>}
  */
-export const tourIncome = {
-    halfYear: {
-        label: 'Last 6 months',
-        range: 'May – Oct 2026',
-        months: [
-            { month: 'May', in: 61300, out: 29800 },
-            { month: 'Jun', in: 41020, out: 27100 },
-            { month: 'Jul', in: 37555, out: 26400 },
-            { month: 'Aug', in: 83380, out: 31250 },
-            { month: 'Sep', in: 31780, out: 27900 },
-            { month: 'Oct', in: 27875, out: 26000 },
-        ],
-        sources: [
-            { label: 'Rent from contracts', share: 84 },
-            { label: 'Short-term rentals', share: 9 },
-            { label: 'Extra income', share: 7 },
-        ],
-        spending: [
-            { label: 'Salaries', share: 46 },
-            { label: 'Maintenance', share: 27 },
-            { label: 'Utilities & other', share: 27 },
-        ],
-    },
-    year: {
-        label: 'This year',
-        range: 'Jan – Oct 2026',
-        months: [
-            { month: 'Jan', in: 58200, out: 41000 },
-            { month: 'Feb', in: 49800, out: 39500 },
-            { month: 'Mar', in: 63400, out: 40200 },
-            { month: 'Apr', in: 55100, out: 38900 },
-            { month: 'May', in: 61300, out: 29800 },
-            { month: 'Jun', in: 41020, out: 27100 },
-            { month: 'Jul', in: 37555, out: 26400 },
-            { month: 'Aug', in: 83380, out: 31250 },
-            { month: 'Sep', in: 31780, out: 27900 },
-            { month: 'Oct', in: 27875, out: 26000 },
-        ],
-        sources: [
-            { label: 'Rent from contracts', share: 81 },
-            { label: 'Short-term rentals', share: 11 },
-            { label: 'Extra income', share: 8 },
-        ],
-        spending: [
-            { label: 'Salaries', share: 49 },
-            { label: 'Maintenance', share: 24 },
-            { label: 'Utilities & other', share: 27 },
-        ],
-    },
+export const tourOverdue = [
+    { number: 'INV-2026-0021', client: 'FreshFold Laundry Services', amount: 15120, daysLate: 44, note: 'Cheque bounced' },
+    { number: 'INV-2026-0028', client: 'Gulf Builders Contracting', amount: 14700, daysLate: 14, note: 'Cheque not deposited' },
+    { number: 'INV-2026-0031', client: 'Brew Corner Café', amount: 5880, daysLate: 7 },
+    { number: 'INV-2026-0032', client: 'Al Noor Facilities Services', amount: 2100, daysLate: 10 },
+    { number: 'INV-2026-0025', client: 'Daniel Okafor', amount: 1700, daysLate: 30 },
+];
+
+/**
+ * What ECScout is asked in the tour, and the chats already in its history.
+ */
+export const tourScout = {
+    questions: ['Which invoices are overdue, and who owes the most?', 'Brew Corner paid AED 5,880 by bank transfer today. Record it.'],
+    history: [
+        { group: 'Pinned', titles: ['Contracts ending in the next 90 days'] },
+        { group: 'Today', titles: ['Empty rooms at Al Quoz'] },
+        { group: 'Yesterday', titles: ['September rent collection', 'Renew Aisha Rahman’s lease'] },
+        { group: 'Previous 7 days', titles: ['Cheques due this week', 'AMC visits in November', 'Occupancy by property'] },
+    ],
+    starters: [
+        { label: 'Ask', prompt: 'Which rooms are empty at Al Quoz Worker Village?' },
+        { label: 'Create', prompt: 'Renew the client contracts that end soon' },
+        { label: 'Analyse', prompt: 'How did rent collection go last month?' },
+        { label: 'Check', prompt: 'Which cheques are due this week?' },
+    ],
+};
+
+/**
+ * Quotations sent so far, newest first. The accepted ones match the two
+ * draft contracts on the contracts list.
+ *
+ * @type {Array<{ number: string, kind: 'landlord' | 'client' | 'marketing', to: string, title: string, amount: string, status: 'sent' | 'viewed' | 'accepted' | 'declined', views?: number }>}
+ */
+export const tourQuotations = [
+    { number: 'QT-2026-0014', kind: 'landlord', to: 'Al Marsa Properties L.L.C.', title: 'Renewing the Jebel Ali head lease', amount: 'AED 780,000 / year', status: 'viewed', views: 3 },
+    { number: 'QT-2026-0013', kind: 'client', to: 'Desert Line Logistics L.L.C.', title: 'Apartment B-303 for 4 staff', amount: 'AED 5,400 / month', status: 'accepted' },
+    { number: 'QT-2026-0012', kind: 'marketing', to: '38 companies', title: 'November rates, Al Quoz', amount: '6 interested', status: 'sent' },
+    { number: 'QT-2026-0011', kind: 'client', to: 'Sameer Khan', title: 'Shop G-03, ground floor', amount: 'AED 3,200 / month', status: 'accepted' },
+    { number: 'QT-2026-0010', kind: 'client', to: 'Coastal Catering Services', title: 'Shop G-02 for a canteen', amount: 'AED 4,600 / month', status: 'declined' },
+];
+
+/**
+ * The accommodation quote the tour writes and sends.
+ */
+export const tourNewQuotation = {
+    number: 'QT-2026-0015',
+    client: 'Sahara Steel Fabrication L.L.C.',
+    contact: 'procurement@saharasteel.example',
+    property: 'Al Quoz Worker Village',
+    room: 'Room A-105, sleeps 8',
+    monthly: 3000,
+    months: 12,
+    contract: 'CTR-2026-0013',
+};
+
+/**
+ * The team and their conversations in the chat scene. The camp boss writes
+ * from the camp; the accounts and maintenance people from the office.
+ */
+export const tourTeam = {
+    joseph: { name: 'Joseph Mathew', role: 'Camp boss · Al Quoz Worker Village', initials: 'JM', tone: 'from-rose-400 to-rose-600' },
+    fatima: { name: 'Fatima Al Mansoori', role: 'Office admin', initials: 'FA', tone: 'from-brand-cyan to-[#0b4f8a]' },
+    mariam: { name: 'Mariam Yusuf', role: 'Accounts', initials: 'MY', tone: 'from-amber-300 to-amber-500' },
+    vikram: { name: 'Vikram Nair', role: 'Maintenance lead', initials: 'VN', tone: 'from-emerald-400 to-emerald-600' },
+    rashid: { name: 'Rashid Khan', role: 'Area manager', initials: 'RK', tone: 'from-violet-400 to-violet-600' },
+};
+
+export const tourChat = {
+    reply: 'Thanks Joseph. Vikram’s team will be there by 11.',
+    answer: 'Great, I’ll tell the residents 👍',
+    room: [
+        { from: 'rashid', time: '08:05', text: 'Fire safety inspection at Jebel Ali passed. The certificate is in the AMC documents.', reaction: '👏 5' },
+        { from: 'mariam', time: '09:10', text: 'Reminder: November cheques from Gulf Builders are due on the 1st. Please collect them at the camp office.' },
+        { from: 'vikram', time: '09:12', text: 'Water tank cleaning at Al Quoz moved to Thursday, 7am.', file: 'Tank-cleaning-schedule.pdf' },
+    ],
 };

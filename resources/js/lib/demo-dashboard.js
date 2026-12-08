@@ -1,10 +1,10 @@
-import { Building2, ChartColumnBig, ChartNoAxesCombined, ContactRound, FileStack, Landmark, LayoutDashboard, PiggyBank, Users, Wallet } from 'lucide-react';
+import { Building2, ChartColumnBig, ChartNoAxesCombined, ContactRound, FileStack, Landmark, LayoutDashboard, PiggyBank, ScrollText, Users, Wallet } from 'lucide-react';
 
 /**
- * What the dashboard preview on the home page shows: the EstateCamp app's
+ * What the product tour on the home page shows: the EstateCamp app's
  * demo company, Horizon Facilities Management, from the app's
  * database/seeders, on 15 October 2026, the day of its latest seeded
- * payment. Only seeded records count, so the preview matches a freshly
+ * payment. Only seeded records count, so the tour matches a freshly
  * seeded app. Every company and person here is fictional demo data.
  */
 export const demoCompany = {
@@ -45,6 +45,7 @@ export const demoNavigation = [
             { title: 'Landlords', icon: Landmark },
             { title: 'Tenants', icon: Users },
             { title: 'Contracts', icon: FileStack },
+            { title: 'Quotations', icon: ScrollText },
             { title: 'Payments', icon: Wallet, children: ['Overview', 'Invoices', 'Payments received', 'Cheques'] },
             { title: 'Extra payments', icon: PiggyBank },
             { title: 'Staff', icon: ContactRound },
@@ -84,34 +85,6 @@ export const demoFinance = {
         { month: 'Oct', invoiced: 52255, collected: 27875 },
     ],
 };
-
-/**
- * @type {Array<{ name: string, type: string, area: string, ownership: string, coverUrl: string, rooms: number, occupied: number, outOfService: number, rentRoll: number }>}
- */
-export const demoProperties = [
-    {
-        name: 'Al Quoz Worker Village',
-        type: 'Worker accommodation',
-        area: 'Al Quoz Industrial Area 3',
-        ownership: 'Owned',
-        coverUrl: '/images/demo/al-quoz-worker-village.svg',
-        rooms: 5,
-        occupied: 4,
-        outOfService: 1,
-        rentRoll: 12000,
-    },
-    {
-        name: 'Jebel Ali Staff Residence',
-        type: 'Staff accommodation',
-        area: 'Jebel Ali Industrial Area 1',
-        ownership: 'Leased until Dec 2028',
-        coverUrl: '/images/demo/jebel-ali-staff-residence.svg',
-        rooms: 5,
-        occupied: 5,
-        outOfService: 0,
-        rentRoll: 9100,
-    },
-];
 
 /**
  * The latest payments and invoices, newest first.

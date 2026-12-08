@@ -249,7 +249,6 @@ export default {
     id: 'payments',
     label: 'Payments',
     icon: HandCoins,
-    summary: 'Record a payment, settle the invoices it pays, and the receipt and figures update.',
     description:
         'The payments received list, then a new payment: the cursor picks a café client, ticks its overdue October invoice, chooses bank transfer and types the reference, then saves. The new receipt tops the list and the month’s figures update.',
     steps: [
@@ -257,10 +256,10 @@ export default {
         { to: 'record-payment', click: true, set: { page: 'form' }, hold: 800 },
         { to: 'pay-client', click: true, set: { clientQuery: 'Brew' }, hold: 900 },
         { to: 'client-option', click: true, set: { client: true }, hold: 700 },
-        { to: `invoice-${tourNewPayment.invoices[0].number}`, click: true, set: { invoiceChosen: true }, hold: 700 },
+        { to: `invoice-${tourNewPayment.invoices[0].number}`, click: true, set: { invoiceChosen: true }, hold: 700, note: 'Overdue invoices are flagged as you pick them' },
         { to: 'method-transfer', click: true, set: { method: 'transfer' }, hold: 500 },
         { to: 'pay-reference', click: true, set: { reference: tourNewPayment.reference }, hold: 1200 },
-        { to: 'save-payment', click: true, set: { page: 'list', saved: true }, hold: 3000 },
+        { to: 'save-payment', click: true, set: { page: 'list', saved: true }, hold: 3000, note: 'The receipt is numbered and the month’s figures move' },
     ],
     Screen: PaymentsScreen,
 };

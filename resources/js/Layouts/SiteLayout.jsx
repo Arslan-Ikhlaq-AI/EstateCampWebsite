@@ -1,15 +1,12 @@
 import BrandLogo from '@/Components/BrandLogo';
+import { DemoRequestProvider, useDemoRequest } from '@/Components/DemoRequest';
+import SiteFooter from '@/Components/SiteFooter';
 import { buttonVariants } from '@/Components/ui/button';
+import { navigation } from '@/lib/site-navigation';
 import { cn } from '@/lib/utils';
 import { usePage } from '@inertiajs/react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, CalendarCheck, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-
-const navigation = [
-    { label: 'Product', href: '#product' },
-    { label: 'Features', href: '#features' },
-    { label: 'Coming soon', href: '#coming-soon' },
-];
 
 /**
  * Sweeping lines across the backdrop, in the 1440 × 900 box of its drawing.
@@ -143,7 +140,7 @@ function SectionNav({ current }) {
         <nav
             aria-label="Main"
             onMouseLeave={() => setPointed(null)}
-            className="relative hidden items-center rounded-full bg-brand-navy/[0.035] p-1 ring-1 ring-brand-navy/[0.06] ring-inset md:flex"
+            className="relative hidden items-center rounded-full bg-brand-navy/[0.035] p-1 ring-1 ring-brand-navy/[0.06] ring-inset lg:flex"
         >
             <span
                 aria-hidden="true"
@@ -177,14 +174,16 @@ function SectionNav({ current }) {
 }
 
 /**
- * The menu on small screens: the section links and the ways into the app,
- * in a card under the header.
+ * The menu on small screens: the section links, booking a demo and the way
+ * into the app, in a card under the header.
  */
 function MobileMenu({ appLinks, onNavigate }) {
+    const demoRequest = useDemoRequest();
+
     return (
         <div
             id="site-menu"
-            className="mx-auto mt-2 max-w-6xl rounded-3xl border border-white/80 bg-white/90 p-2 shadow-xl shadow-brand-navy/10 backdrop-blur-xl animate-menu-in md:hidden"
+            className="mx-auto mt-2 max-w-6xl rounded-3xl border border-white/80 bg-white/90 p-2 shadow-xl shadow-brand-navy/10 backdrop-blur-xl animate-menu-in lg:hidden"
         >
             <nav aria-label="Main" className="flex flex-col">
                 {navigation.map((item) => (
@@ -200,9 +199,16 @@ function MobileMenu({ appLinks, onNavigate }) {
                 ))}
             </nav>
             <div className="mt-1 grid grid-cols-2 gap-2 border-t border-slate-100 p-2 pt-3">
-                <a href={appLinks.login} className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'rounded-full')}>
-                    Log in
-                </a>
+                <button
+                    type="button"
+                    onClick={() => {
+                        onNavigate();
+                        demoRequest.open();
+                    }}
+                    className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'rounded-full')}
+                >
+                    Book a demo
+                </button>
                 <a href={appLinks.getStarted} className={cn(buttonVariants({ variant: 'brand', size: 'lg' }), 'rounded-full')}>
                     Get started
                 </a>
@@ -212,11 +218,44 @@ function MobileMenu({ appLinks, onNavigate }) {
 }
 
 /**
+ * The header's ways in: booking a demo, and getting started in the app.
+ */
+function HeaderActions({ appLinks }) {
+    const demoRequest = useDemoRequest();
+
+    return (
+        <>
+            <button
+                type="button"
+                onClick={demoRequest.open}
+                className="hidden h-11 items-center gap-2 rounded-full px-4 text-[0.9375rem] font-medium text-slate-600 transition-colors hover:bg-white/70 hover:text-brand-navy focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:flex"
+            >
+                <CalendarCheck className="size-4 text-brand-ink" />
+                Book a demo
+            </button>
+            <a href={appLinks.getStarted} className={cn(buttonVariants({ variant: 'brand' }), 'group hidden h-11 rounded-full ps-5 pe-4 text-[0.9375rem] sm:inline-flex')}>
+                Get started
+                <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
+            </a>
+        </>
+    );
+}
+
+/**
  * The frame of every website page: the colourful backdrop, a floating
  * frosted-glass header with the logo, the section links in the middle and
- * the way into the app, and the footer underneath.
+ * the ways in, and the footer underneath. Anything inside can open the
+ * "Book a demo" form with useDemoRequest().
  */
 export default function SiteLayout({ children }) {
+    return (
+        <DemoRequestProvider>
+            <SiteFrame>{children}</SiteFrame>
+        </DemoRequestProvider>
+    );
+}
+
+function SiteFrame({ children }) {
     const { appLinks } = usePage().props;
     const isScrolled = useIsScrolled();
     const current = useCurrentSection();
@@ -240,36 +279,24 @@ export default function SiteLayout({ children }) {
             <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
                 <div
                     className={cn(
-                        'mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 rounded-full border ps-4 pe-2 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 md:grid md:grid-cols-[1fr_auto_1fr]',
+                        'mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 rounded-full border ps-4 pe-2 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr]',
                         isScrolled || isMenuOpen
                             ? 'border-slate-200/70 bg-white/85 shadow-[0_10px_30px_-12px_rgb(0_8_81/0.2)]'
                             : 'border-white/80 bg-white/55 shadow-[0_1px_2px_rgb(0_8_81/0.04),0_8px_24px_-16px_rgb(0_8_81/0.12)]',
                     )}
                 >
-                    <BrandLogo tagline={false} className="[&_svg]:size-9 [&>span]:text-[1.375rem]" />
+                    <BrandLogo tagline={false} className="gap-2.5 [&_img]:size-10 [&>span]:text-[1.375rem]" />
 
                     <SectionNav current={current} />
 
                     <div className="flex items-center justify-end gap-1 sm:gap-2">
-                        <a
-                            href={appLinks.login}
-                            className="hidden rounded-full px-4 py-2 text-[0.9375rem] font-medium text-slate-600 transition-colors hover:text-brand-navy sm:block"
-                        >
-                            Log in
-                        </a>
-                        <a
-                            href={appLinks.getStarted}
-                            className={cn(buttonVariants({ variant: 'default' }), 'group hidden h-11 rounded-full ps-5 pe-4 text-[0.9375rem] sm:inline-flex')}
-                        >
-                            Get started
-                            <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
-                        </a>
+                        <HeaderActions appLinks={appLinks} />
                         <button
                             type="button"
                             aria-expanded={isMenuOpen}
                             aria-controls="site-menu"
                             onClick={() => setIsMenuOpen((open) => !open)}
-                            className="grid size-11 place-items-center rounded-full text-brand-navy transition-colors hover:bg-white/80 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none md:hidden"
+                            className="grid size-11 place-items-center rounded-full text-brand-navy transition-colors hover:bg-white/80 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none lg:hidden"
                         >
                             {isMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
                             <span className="sr-only">Menu</span>
@@ -282,20 +309,7 @@ export default function SiteLayout({ children }) {
 
             <main className="flex-1">{children}</main>
 
-            <footer className="border-t border-slate-200 bg-white">
-                <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-                    <BrandLogo tagline={false} className="[&_svg]:size-9 [&>span]:text-xl" />
-                    <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
-                        <a href={appLinks.terms} className="hover:text-slate-900">
-                            Terms of Service
-                        </a>
-                        <a href={appLinks.login} className="hover:text-slate-900">
-                            Log in
-                        </a>
-                    </nav>
-                    <p className="text-sm text-slate-500">© {new Date().getFullYear()} EstateCamp. All rights reserved.</p>
-                </div>
-            </footer>
+            <SiteFooter />
         </div>
     );
 }

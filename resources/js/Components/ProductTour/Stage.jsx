@@ -13,7 +13,7 @@ export const MOVE_MS = 850;
 
 const TYPE_MS = 55;
 
-const TourContext = createContext({ hot: null });
+const TourContext = createContext({ hot: null, animate: false });
 
 /**
  * Whether the cursor is resting on the element marked `data-tour={target}`,
@@ -50,29 +50,31 @@ function sceneState(steps, index, arrived) {
 }
 
 /**
- * Text that types itself out, a letter at a time, whenever it changes.
- * Text that only grows carries on from what is already shown.
+ * Text that types itself out, a letter at a time, from when it appears and
+ * whenever it changes. Text that only grows carries on from what is already
+ * shown. A still frame shows it whole.
  */
 export function Typed({ text = '', caret = false }) {
-    const [typed, setTyped] = useState({ text, length: text.length });
+    const { animate } = useContext(TourContext);
+    const [typed, setTyped] = useState(() => ({ text, length: animate ? 0 : text.length }));
 
     if (typed.text !== text) {
-        setTyped({ text, length: text.startsWith(typed.text) ? typed.length : 0 });
+        setTyped({ text, length: animate && text.startsWith(typed.text) ? typed.length : animate ? 0 : text.length });
     }
 
     useEffect(() => {
-        if (typed.length >= text.length) {
+        if (!animate || typed.length >= text.length) {
             return undefined;
         }
 
         const timer = window.setTimeout(() => setTyped((current) => ({ ...current, length: current.length + 1 })), TYPE_MS);
 
         return () => window.clearTimeout(timer);
-    }, [typed, text]);
+    }, [animate, typed, text]);
 
     return (
         <>
-            {text.slice(0, typed.length)}
+            {text.slice(0, animate ? typed.length : text.length)}
             {caret && <Caret />}
         </>
     );
@@ -160,12 +162,12 @@ export function Stage({ scene, index, arrived, animate, host }) {
                 className={cn('absolute top-0 left-0 origin-top-left select-none', !scale && 'invisible')}
                 style={{ width: CANVAS_WIDTH, height: CANVAS_HEIGHT, transform: `scale(${scale})` }}
             >
-                <TourContext value={{ hot }}>
+                <TourContext value={{ hot, animate }}>
                     <scene.Screen state={state} host={host} />
                 </TourContext>
 
                 <div
-                    className={cn('pointer-events-none absolute top-0 left-0 z-50', !animate && cursor.isLost && 'hidden')}
+                    className={cn('pointer-events-none absolute top-0 left-0 z-50', !animate && (cursor.isLost || !step.to) && 'hidden')}
                     style={{
                         transform: `translate(${cursor.x}px, ${cursor.y}px)`,
                         transition: animate ? `transform ${MOVE_MS}ms cubic-bezier(0.65, 0, 0.35, 1)` : 'none',

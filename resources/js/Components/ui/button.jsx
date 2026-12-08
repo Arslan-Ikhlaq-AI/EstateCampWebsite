@@ -12,7 +12,7 @@ const buttonVariants = cva(
     {
         variants: {
             variant: {
-                default: 'bg-brand-navy text-white [--sheen:rgb(255_255_255/0.4)] shadow-xs inset-shadow-2xs inset-shadow-white/15 hover:bg-brand-navy/88',
+                default: 'bg-brand-royal text-white [--sheen:rgb(255_255_255/0.4)] shadow-xs inset-shadow-2xs inset-shadow-white/15 hover:bg-brand-royal/90',
                 brand: 'bg-brand-gradient font-semibold text-white [--sheen:rgb(255_255_255/0.55)] shadow-md shadow-brand-blue/20 inset-shadow-2xs inset-shadow-white/30 hover:-translate-y-px hover:shadow-lg hover:shadow-brand-cyan/35',
                 outline: 'border-slate-200 bg-white text-slate-900 shadow-xs hover:bg-slate-50',
                 ghost: 'text-slate-700 hover:bg-brand-cyan/10 hover:text-brand-navy',

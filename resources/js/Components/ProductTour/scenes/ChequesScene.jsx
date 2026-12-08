@@ -204,16 +204,15 @@ export default {
     id: 'cheques',
     label: 'Cheques',
     icon: WalletCards,
-    summary: 'Every cheque from clients and to landlords, from the day it is due to the day it clears.',
     description:
         'The cheques page: cheques to deposit now, post-dated cheques in hand, cleared and bounced. The cursor shows only cheques from clients, opens a cheque dated 1 October and moves it to the bank; its status and the figures update.',
     steps: [
         { hold: 1200 },
-        { to: 'stat-deposit', hold: 1300 },
+        { to: 'stat-deposit', hold: 1300, note: 'Cheques due for deposit, the moment they are due' },
         { to: 'tab-received', click: true, set: { direction: 'received' }, hold: 900 },
         { to: `update-${UPDATED}`, click: true, set: { dialogOpen: true }, hold: 800 },
         { to: 'status-deposited', click: true, set: { choice: 'deposited' }, hold: 800 },
-        { to: 'dialog-submit', click: true, set: { dialogOpen: false, deposited: true }, hold: 3000 },
+        { to: 'dialog-submit', click: true, set: { dialogOpen: false, deposited: true }, hold: 3000, note: 'The status and the totals update at once' },
     ],
     Screen: ChequesScreen,
 };

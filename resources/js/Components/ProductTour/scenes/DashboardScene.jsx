@@ -3,7 +3,6 @@ import { cn } from '@/lib/utils';
 import { Banknote, FileSignature, HandCoins, LayoutDashboard, Percent, ReceiptText } from 'lucide-react';
 import { AppFrame, Card, CardHeading, StatCard, TourButton } from '../AppFrame';
 import { useHot } from '../Stage';
-import { ContractsList } from './ContractsScene';
 
 const SCALE = 90000;
 
@@ -153,7 +152,7 @@ function Activity({ filter }) {
     );
 }
 
-function Dashboard({ state }) {
+export function Dashboard({ state }) {
     const { user } = demoCompany;
     const occupancy = percent(demoRooms.occupied, demoRooms.inService);
 
@@ -212,14 +211,6 @@ function Dashboard({ state }) {
 }
 
 function DashboardScreen({ state, host }) {
-    if (state.page === 'contracts') {
-        return (
-            <AppFrame host={host} path="/contracts" active="Contracts">
-                <ContractsList />
-            </AppFrame>
-        );
-    }
-
     return (
         <AppFrame host={host} path="/dashboard" active="Dashboard">
             <Dashboard state={state} />
@@ -231,18 +222,17 @@ export default {
     id: 'dashboard',
     label: 'Dashboard',
     icon: LayoutDashboard,
-    summary: 'Occupancy, rent roll, collections and what is overdue, the moment you sign in.',
     description:
-        'The dashboard: occupancy, rent roll, money collected and outstanding, a six-month collections chart and recent activity. The cursor reads two months on the chart, filters the activity to payments, points at the overdue figure and opens the contracts page from the sidebar.',
+        'The dashboard: occupancy, rent roll, money collected and outstanding, a six-month collections chart and recent activity. The cursor reads two months on the chart, filters the activity to payments, points at the overdue figure and opens ECScout AI, the assistant, from the top bar.',
     steps: [
-        { hold: 1400 },
+        { hold: 1400, note: 'Live figures from every property you run' },
         { to: 'chart-Aug', set: { tooltip: 'Aug' }, hold: 1800 },
         { to: 'chart-Oct', set: { tooltip: 'Oct' }, hold: 1400 },
         { to: 'activity-Money', click: true, set: { tooltip: null, filter: 'Money' }, hold: 1400 },
-        { to: 'stat-outstanding', hold: 1600 },
-        { to: 'nav-Contracts', click: true, set: { page: 'contracts' }, hold: 1800 },
+        { to: 'stat-outstanding', hold: 1600, note: 'What is overdue is never more than a glance away' },
+        { to: 'ask-scout', click: true, hold: 900 },
     ],
-    // The frame shown when motion is reduced: before the cursor leaves for another page.
+    // The frame shown when motion is reduced: the overdue figure pointed at.
     poster: 4,
     Screen: DashboardScreen,
 };

@@ -336,18 +336,17 @@ export default {
     id: 'contracts',
     label: 'Contracts',
     icon: FileStack,
-    summary: 'Draw up a contract, pick the units, save it: the cheque schedule is ready.',
     description:
         'The contracts list, then a new contract: the cursor picks a company client, four payments a year and two free apartments, and saves. The contract page opens with four cheques scheduled.',
     steps: [
         { hold: 1300 },
-        { to: 'new-contract', click: true, set: { page: 'form' }, hold: 900 },
+        { to: 'new-contract', click: true, set: { page: 'form' }, hold: 900, note: 'Only free units can be picked, so nothing is let twice' },
         { to: 'client-field', click: true, set: { clientQuery: 'Gulf' }, hold: 1000 },
         { to: 'client-option', click: true, set: { client: true }, hold: 600 },
         { to: 'payments-4', click: true, set: { paymentsPerYear: 4 }, hold: 600 },
         { to: 'unit-B-302', click: true, set: { units: ['B-302'] }, hold: 500 },
         { to: 'unit-B-304', click: true, set: { units: ['B-302', 'B-304'] }, hold: 1100 },
-        { to: 'save', click: true, set: { page: 'show', saved: true }, hold: 3200 },
+        { to: 'save', click: true, set: { page: 'show', saved: true }, hold: 3200, note: 'Four cheques scheduled, each with its due date' },
     ],
     Screen: ContractsScreen,
 };
