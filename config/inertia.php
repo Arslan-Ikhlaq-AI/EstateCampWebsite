@@ -17,6 +17,12 @@ return [
     | as a separate rendering service needs to be available. To learn more,
     | please visit https://inertiajs.com/server-side-rendering
     |
+    | The `driver` picks the rendering service. "http" asks the SSR server
+    | (`php artisan inertia:start-ssr`, as the Docker image runs it). "process"
+    | is for hosting that cannot keep a server running: Node (`node`) draws
+    | each page once and the result is kept (see App\Ssr\RenderOnceGateway);
+    | pages matching `except` are then left to the browser.
+    |
     */
 
     'ssr' => [
@@ -28,6 +34,12 @@ return [
         'ensure_bundle_exists' => (bool) env('INERTIA_SSR_ENSURE_BUNDLE_EXISTS', true),
 
         // 'bundle' => base_path('bootstrap/ssr/ssr.mjs'),
+
+        'driver' => env('INERTIA_SSR_DRIVER', 'http'),
+
+        'node' => env('INERTIA_SSR_NODE', 'node'),
+
+        'except' => ['Admin/*'],
 
     ],
 

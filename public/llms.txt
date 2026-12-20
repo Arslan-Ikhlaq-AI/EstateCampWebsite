@@ -1,0 +1,70 @@
+# EstateCamp
+
+> EstateCamp is AI-powered software for running worker camps, staff housing and properties. Rooms, contracts, cheques, quotations, payments and team chat are kept in one system, with ECScout AI, an assistant that answers questions from the company's live records and prepares the paperwork. It works in English and Arabic.
+
+- Website: https://estatecamp.com/
+- The app (log in, set up a company): https://app.estatecamp.com/
+- Sales and general questions: contact@estatecamp.com
+- Help and support: support@estatecamp.com
+
+## Who it is for
+
+Companies that run labour camps, staff accommodation and rented property: camp operators, facilities and property management teams, and their offices, area managers, camp bosses and staff. The examples on the website are set in the UAE, with amounts in AED.
+
+## The problem it solves
+
+Camps are often run on paper and memory: rooms in spreadsheets, rent in registers, cheque dates in someone's notebook. Cheque dates slip, documents go missing and the year end takes weeks. EstateCamp puts rooms, contracts, cheques, payments, salaries and documents in one system, with reminders before every cheque date, and reports and year-end figures ready when they are needed.
+
+## ECScout AI
+
+ECScout AI is the assistant built into EstateCamp.
+
+- Ask in plain words, the way you would ask a colleague; it reads the company's live records and answers in seconds.
+- It can look things up, add up figures and prepare contracts, payments and quotations.
+- It works as the person using it: it sees only the camps and pages that person's permissions open.
+- It saves nothing until the person approves it.
+- Every company has its own MCP server, the one ECScout uses. Claude, ChatGPT or any AI app that supports MCP can connect to it with an access key, and gets the same permissions as the person who connects it.
+
+## Modules
+
+- Properties & rooms: rooms, shops and apartments by floor or block, with who holds each one and occupancy at a glance.
+- Cheques & payments: every cheque from received to deposited to cleared, beside bank transfers, cash and card payments. Post-dated cheques from clients and to landlords are tracked, with what to deposit today and what has bounced.
+- Contracts & clients: contracts for companies and individuals, with documents, deposits and cheque schedules.
+- Quotations: lease proposals, accommodation quotes and marketing offers, tracked until they are accepted.
+- Reports & analysis: occupancy, income against expenses, receivables and reports ready to print.
+- Landlords & head leases: the company's own leases, landlord cheques and renewals in one record.
+- Maintenance & AMCs: maintenance jobs, AMC and pest control visits, with alerts before they fall due.
+- Staff & payroll: attendance, leave and monthly salaries, paid in full or in parts.
+- Team chat: the office, area managers and camp bosses in one conversation, with photos, files and read receipts.
+
+## Roles and permissions
+
+Everyone signs in with their own role and sees the camps and pages they need.
+
+- Super Admin: owns the account; every module and setting, and who may open and do what.
+- Office Admin: runs the office; every camp and page: contracts, money, quotations and reports.
+- Area Manager: looks after a group of camps; their camps' rooms, tenants, money and maintenance.
+- Camp Boss: runs one camp; its rooms and residents, rent collection, cash and maintenance.
+- Staff: everyone on the payroll; check in and out, ask for leave and see their own pay.
+
+Permissions are set page by page: what each person may open and change, and whole pages can be switched off for the company.
+
+## Languages
+
+The whole app works in English and in Arabic, with Arabic laid out right to left. Each person picks their own language.
+
+## Questions and answers
+
+- What can ECScout AI see and change? It works as the person using it and sees only what their permissions open. It can look things up, add figures and prepare contracts, payments and quotations, but it saves nothing until you approve it.
+- Can we connect Claude, ChatGPT or our own AI tools? Yes. Every company has its own MCP server; any AI app that supports MCP can connect with an access key and gets the same permissions as the person who connects it.
+- Is EstateCamp available in Arabic? Yes, the whole app, laid out right to left.
+- Can each person see only their own camps? Yes. Area managers see the camps given to them and camp bosses their own camp.
+- Does it handle post-dated cheques? Yes, from the day a cheque is received to the day it clears.
+- How do we get started? Set up your company at https://app.estatecamp.com/get-started, or book a demo at https://estatecamp.com/ and the team will walk you through EstateCamp with your own camps in mind.
+
+## Links
+
+- [Home page](https://estatecamp.com/): the product tour, ECScout AI, features, teams and FAQ
+- [Get started](https://app.estatecamp.com/get-started): set up a company
+- [Log in](https://app.estatecamp.com/login)
+- [Terms of Service](https://app.estatecamp.com/terms)

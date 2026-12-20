@@ -50,8 +50,11 @@ MAIL_MAILER=log
 MAIL_FROM_ADDRESS=hello@estatecamp.com
 MAIL_FROM_NAME=EstateCamp
 
-# Shared hosting cannot keep the Inertia SSR server running, so pages are drawn in the browser.
-INERTIA_SSR_ENABLED=false
+# Pages arrive as full HTML, for search engines, AI assistants and slow phones. Shared hosting
+# cannot keep the Inertia SSR server running, so Node draws each page once and it is kept.
+INERTIA_SSR_ENABLED=true
+INERTIA_SSR_DRIVER=process
+INERTIA_SSR_NODE=/opt/alt/alt-nodejs22/root/usr/bin/node
 
 # Where "Log in" and "Get started" go: https://app.estatecamp.com once the app runs there.
 ESTATECAMP_APP_URL=https://app.medzsolutions.com
@@ -118,6 +121,16 @@ main() {
     "$PHP_BIN" artisan migrate --force
 
     echo "✓ Deployed: $(git log -1 --format=%s)"
+
+    # The first visit after a deploy has Node draw the home page; this makes that visit ours.
+    local home_page
+    home_page="$(curl --silent --show-error --max-time 60 "https://${site_host}/" || true)"
+
+    if grep --quiet '<h1' <<<"$home_page"; then
+        echo "✓ The home page arrives as full HTML"
+    else
+        echo "! The home page is not drawn on the server: check INERTIA_SSR_* in .env and storage/logs"
+    fi
 
     if [[ "$is_first_deploy" == true ]]; then
         echo "→ Next, add the admin panel accounts: $PHP_BIN artisan db:seed --force"

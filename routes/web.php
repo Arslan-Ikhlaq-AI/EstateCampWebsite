@@ -10,9 +10,10 @@ use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\MailSettingsController;
 use App\Http\Controllers\Admin\SendTestEmailController;
 use App\Http\Controllers\DemoRequestController;
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'Home')->name('home');
+Route::get('/', HomeController::class)->name('home');
 
 Route::post('/demo-requests', [DemoRequestController::class, 'store'])
     ->middleware('throttle:5,1')

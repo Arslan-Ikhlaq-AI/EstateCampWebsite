@@ -32,6 +32,24 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Search engines and link previews
+    |--------------------------------------------------------------------------
+    |
+    | How the home page is named and described in search results, AI
+    | assistants and the cards shown when its link is shared, and the picture
+    | on those cards (1200 by 630, under public/).
+    |
+    */
+
+    'seo' => [
+        'title' => 'AI-powered camp & property management',
+        'description' => 'EstateCamp is the AI-powered system for worker camps and properties: rooms, contracts, cheques, quotations, payments and team chat, with ECScout AI, the assistant that answers questions and does the paperwork.',
+        'image' => '/images/brand/estatecamp-social.jpg',
+        'logo' => '/images/brand/estatecamp-mark.png',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Demo requests
     |--------------------------------------------------------------------------
     |

@@ -519,17 +519,35 @@ function ClosingSection() {
     );
 }
 
+/**
+ * The questions and their answers as schema.org data, for search engines
+ * and AI assistants.
+ */
+function FaqStructuredData() {
+    const data = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: questions.map(({ question, answer }) => ({
+            '@type': 'Question',
+            name: question,
+            acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
+    };
+
+    return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
+}
+
 export default function Home() {
+    // The name and description search engines show, set in config/estatecamp.php.
+    const { meta } = usePage().props;
+
     return (
         <SiteLayout>
-            <Head title="AI-powered camp & property management">
-                <meta
-                    head-key="description"
-                    name="description"
-                    content="EstateCamp is the AI-powered system for worker camps and properties: rooms, contracts, cheques, quotations, payments and team chat, with ECScout AI, the assistant that answers questions and does the paperwork."
-                />
+            <Head title={meta.title}>
+                <meta head-key="description" name="description" content={meta.description} />
             </Head>
 
+            <FaqStructuredData />
             <Hero />
             <StorySection />
             <ScoutSection />

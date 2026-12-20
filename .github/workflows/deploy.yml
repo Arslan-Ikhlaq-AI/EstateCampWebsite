@@ -1,7 +1,8 @@
 name: Build for deploy
 
 # Each push to main is tested, built for the cPanel server and published to the
-# production branch, with the browser bundle (public/build) committed in it.
+# production branch, with the browser bundle (public/build) and the bundle that
+# draws pages on the server (bootstrap/ssr) committed in it.
 # The server then brings it in with: bash ~/estatecamp-website/deploy.sh
 
 on:
@@ -39,8 +40,9 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
-      # Only the browser bundle: shared hosting cannot keep the Inertia SSR server running.
-      - run: npx vite build
+      # The browser bundle and the SSR bundle: shared hosting cannot keep the Inertia SSR server
+      # running, so there Node draws each page once and it is kept (INERTIA_SSR_DRIVER=process).
+      - run: npm run build
 
       - name: Run the tests
         run: |
@@ -54,6 +56,6 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           message="Build of ${GITHUB_SHA::7}: $(git log -1 --format=%s "$GITHUB_SHA")"
           git checkout --orphan production
-          git add --force public/build
+          git add --force public/build bootstrap/ssr
           git commit --quiet --message "$message"
           git push --force origin production

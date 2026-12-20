@@ -1,2 +1,35 @@
+# EstateCamp: https://estatecamp.com/
+# Everyone may read the website: search engines, AI assistants and link previews.
+# A summary written for AI assistants is at https://estatecamp.com/llms.txt
+
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin
+
+# Named so there is no doubt they are welcome: AI search and assistants.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: Meta-ExternalAgent
+User-agent: meta-externalfetcher
+User-agent: CCBot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: cohere-ai
+User-agent: YouBot
+User-agent: Bytespider
+Allow: /
+Disallow: /admin
+
+Sitemap: https://estatecamp.com/sitemap.xml
