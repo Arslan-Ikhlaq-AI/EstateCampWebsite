@@ -15,6 +15,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 
+/*
+| The home page's address copied out of a sentence often arrives with the
+| next character stuck to it ("estatecamp.com/,open", "estatecamp.com/)").
+| People and AI assistants who ask for those mean the home page.
+*/
+Route::redirect('/{strayText}', '/', 301)->where('strayText', '[^A-Za-z0-9._~\-].*');
+
 Route::post('/demo-requests', [DemoRequestController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('demo-requests.store');

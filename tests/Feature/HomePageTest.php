@@ -66,3 +66,13 @@ test('search engines and AI assistants are welcomed, and shown the sitemap and t
         ->and(file_get_contents(public_path('sitemap.xml')))->toContain('<loc>https://estatecamp.com/</loc>')
         ->and(file_get_contents(public_path('llms.txt')))->toStartWith('# EstateCamp');
 });
+
+test('the home page address with stray text stuck to it still leads to the home page', function (string $address) {
+    $this->get($address)
+        ->assertStatus(301)
+        ->assertRedirect('/');
+})->with(['/,open', '/)', '/%22', '/%20and%20more', '/,/deeper']);
+
+test('addresses that were never pages still say so', function (string $address) {
+    $this->get($address)->assertNotFound();
+})->with(['/pricing', '/.env', '/wp-login.php', '/_debug']);
