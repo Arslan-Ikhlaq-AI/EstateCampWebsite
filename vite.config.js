@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
+import { local } from 'laravel-vite-plugin/fonts';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { resolve } from 'node:path';
@@ -12,7 +12,16 @@ export default defineConfig({
             ssr: 'resources/js/ssr.jsx',
             refresh: true,
             // The same type as the app: Plus Jakarta Sans throughout, Instrument Serif italic for accents.
-            fonts: [bunny('Plus Jakarta Sans', { weights: [400, 500, 600, 700, 800] }), bunny('Instrument Serif', { weights: [400], styles: ['italic'] })],
+            // Kept in resources/fonts as WOFF2 only (every browser the site's CSS runs in reads it), so each
+            // font is downloaded once: fetched from Bunny, each weight came as WOFF2 and again as WOFF.
+            fonts: [
+                local('Plus Jakarta Sans', {
+                    variants: [400, 500, 600, 700, 800].map((weight) => ({ src: `resources/fonts/plus-jakarta-sans-${weight}.woff2`, weight })),
+                }),
+                local('Instrument Serif', {
+                    variants: [{ src: 'resources/fonts/instrument-serif-400-italic.woff2', weight: 400, style: 'italic' }],
+                }),
+            ],
         }),
         react(),
         tailwindcss(),
