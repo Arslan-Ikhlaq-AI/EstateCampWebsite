@@ -45,7 +45,7 @@ test('the home page arrives drawn as full HTML, with this visit’s own page dat
         ->assertSee('&quot;url&quot;:&quot;\/?utm_source=newsletter&quot;', false)
         ->assertDontSee('\/kept', false);
 
-    Process::assertRan(fn (PendingProcess $process): bool => $process->command === ['/usr/bin/node', $this->bundle, '--once']
+    Process::assertRan(fn (PendingProcess $process): bool => $process->command === ['/usr/bin/node', '--disable-wasm-trap-handler', $this->bundle, '--once']
         && json_decode($process->input, true)['component'] === 'Home');
 });
 

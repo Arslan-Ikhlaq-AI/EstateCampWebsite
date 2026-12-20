@@ -20,6 +20,14 @@ use Throwable;
 class RenderOnceGateway implements Gateway
 {
     /**
+     * How Node is started. Shared hosting caps the memory a web process may
+     * reserve far below the 10 GB of address space Node's WebAssembly asks
+     * for by default, and Node then stops with "Cannot allocate Wasm memory";
+     * with this switch (Node 20.15 and 22.2 onwards) it asks only for what it uses.
+     */
+    private const NODE_SWITCHES = ['--disable-wasm-trap-handler'];
+
+    /**
      * How long Node may take to draw one page, in seconds.
      */
     private const TIMEOUT_SECONDS = 20;
@@ -124,7 +132,7 @@ class RenderOnceGateway implements Gateway
         $result = Process::path(base_path())
             ->timeout(self::TIMEOUT_SECONDS)
             ->input(json_encode($page, JSON_THROW_ON_ERROR))
-            ->run([config('inertia.ssr.node', 'node'), $bundle, '--once']);
+            ->run([config('inertia.ssr.node', 'node'), ...self::NODE_SWITCHES, $bundle, '--once']);
 
         if ($result->failed()) {
             Log::warning('The page could not be drawn on the server: '.Str::limit(trim($result->errorOutput()), 500));
