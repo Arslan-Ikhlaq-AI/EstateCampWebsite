@@ -65,7 +65,7 @@ test('the list is filtered by status, by company size and by a search', function
             ->where('requests.data', fn ($requests) => collect($requests)->pluck('name')->sort()->values()->all() === $names));
 })->with([
     'by status' => [['status' => 'contacted'], ['Priya Nair', 'Rashid Khan']],
-    'by company size' => [['rooms' => '201_to_500'], ['Priya Nair']],
+    'by company size' => [['rooms' => '5001_to_10000'], ['Priya Nair']],
     'by company' => [['search' => 'gulf'], ['Omar Haddad']],
     'by email' => [['search' => 'priya@'], ['Priya Nair']],
     'by phone' => [['search' => '999'], ['Rashid Khan']],
@@ -211,6 +211,6 @@ test('the requests are exported as a CSV with the list’s filters, safe to open
         ->and($rows[1][2])->toBe('\'=HYPERLINK("https://evil.test")')
         ->and($rows[1][3])->toBe('Gulf Builders')
         ->and($rows[1][5])->toBe('+971 50 123 4567')
-        ->and($rows[1][6])->toBe('51–200 rooms')
+        ->and($rows[1][6])->toBe('1001–5000 rooms')
         ->and($rows[1][7])->toBe('New');
 });

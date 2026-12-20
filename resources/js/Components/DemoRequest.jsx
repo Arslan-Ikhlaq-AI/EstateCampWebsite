@@ -6,10 +6,10 @@ import { ArrowRight, CalendarCheck, CircleAlert, CircleCheck, LoaderCircle, Mess
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 
 const ROOMS = [
-    { value: 'up_to_50', label: 'Up to 50' },
-    { value: '51_to_200', label: '51–200' },
-    { value: '201_to_500', label: '201–500' },
-    { value: 'over_500', label: 'Over 500' },
+    { value: 'up_to_1000', label: 'Up to 1000' },
+    { value: '1001_to_5000', label: '1001–5000' },
+    { value: '5001_to_10000', label: '5001–10000' },
+    { value: 'over_10000', label: 'Over 10000' },
 ];
 
 const PROMISES = [

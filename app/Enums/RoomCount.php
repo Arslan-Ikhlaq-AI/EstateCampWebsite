@@ -7,10 +7,10 @@ namespace App\Enums;
  */
 enum RoomCount: string
 {
-    case UpTo50 = 'up_to_50';
-    case From51To200 = '51_to_200';
-    case From201To500 = '201_to_500';
-    case Over500 = 'over_500';
+    case UpTo50 = 'up_to_1000';
+    case From51To200 = '1001_to_5000';
+    case From201To500 = '5001_to_10000';
+    case Over500 = 'over_10000';
 
     /**
      * The range as the form and the admin panel show it.
@@ -18,10 +18,10 @@ enum RoomCount: string
     public function label(): string
     {
         return match ($this) {
-            self::UpTo50 => 'Up to 50 rooms',
-            self::From51To200 => '51–200 rooms',
-            self::From201To500 => '201–500 rooms',
-            self::Over500 => 'Over 500 rooms',
+            self::UpTo50 => 'Up to 1000 rooms',
+            self::From51To200 => '1001–5000 rooms',
+            self::From201To500 => '5001–10000 rooms',
+            self::Over500 => 'Over 10000 rooms',
         };
     }
 
