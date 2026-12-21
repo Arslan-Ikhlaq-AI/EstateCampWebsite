@@ -1,6 +1,6 @@
 import BrandLogo from '@/Components/BrandLogo';
 import { useDemoRequest } from '@/Components/DemoRequest';
-import { navigation } from '@/lib/site-navigation';
+import { useNavigation, useSectionHref } from '@/lib/site-navigation';
 import { usePage } from '@inertiajs/react';
 import { ArrowUp } from 'lucide-react';
 
@@ -30,6 +30,8 @@ function FooterColumn({ id, title, className, children }) {
 export default function SiteFooter() {
     const { appLinks, contactEmails } = usePage().props;
     const demoRequest = useDemoRequest();
+    const navigation = useNavigation();
+    const sectionHref = useSectionHref();
 
     return (
         <footer className="border-t border-brand-cyan/15 bg-brand-mist/60">
@@ -56,7 +58,7 @@ export default function SiteFooter() {
                     <FooterColumn id="footer-modules" title="Modules">
                         {modules.map((module) => (
                             <li key={module}>
-                                <a href="#features" className={linkClassName}>
+                                <a href={sectionHref('features')} className={linkClassName}>
                                     {module}
                                 </a>
                             </li>

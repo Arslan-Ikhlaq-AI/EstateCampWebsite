@@ -49,6 +49,15 @@ Everyone signs in with their own role and sees the camps and pages they need.
 
 Permissions are set page by page: what each person may open and change, and whole pages can be switched off for the company.
 
+## Pricing
+
+Four plans by the number of rooms a company runs; a shop or an apartment counts as one room. Camps and properties are unlimited in every plan. Prices are in AED without VAT, with no setup fee; the pricing page also shows them in USD, SAR, PKR and EUR at the day's exchange rate. Until 10 January 2027 there is 30% off when paid monthly and 50% off when paid yearly. Details: https://estatecamp.com/pricing
+
+- Basic: AED 999 a month, up to 1,000 rooms.
+- Professional: AED 1,999 a month, 1,001 to 3,000 rooms, with team chat, quotations and staff & payroll.
+- Business: AED 4,900 a month, 3,001 to 5,000 rooms, with everything in Professional.
+- Enterprise: AED 10,000 a month, more than 5,000 rooms, everything in Business, setup by the EstateCamp team and priority support.
+
 ## Languages
 
 The whole app works in English and in Arabic, with Arabic laid out right to left. Each person picks their own language.
@@ -65,6 +74,7 @@ The whole app works in English and in Arabic, with Arabic laid out right to left
 ## Links
 
 - [Home page](https://estatecamp.com/): the product tour, ECScout AI, features, teams and FAQ
+- [Pricing](https://estatecamp.com/pricing): the plans, their limits and prices
 - [Get started](https://app.estatecamp.com/get-started): set up a company
 - [Log in](https://app.estatecamp.com/login)
 - [Terms of Service](https://app.estatecamp.com/terms)

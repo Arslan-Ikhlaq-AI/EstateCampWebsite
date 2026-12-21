@@ -11,9 +11,11 @@ use App\Http\Controllers\Admin\MailSettingsController;
 use App\Http\Controllers\Admin\SendTestEmailController;
 use App\Http\Controllers\DemoRequestController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PricingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/pricing', PricingController::class)->name('pricing');
 
 /*
 | The home page's address copied out of a sentence often arrives with the

@@ -2,7 +2,7 @@ import BrandLogo from '@/Components/BrandLogo';
 import { DemoRequestProvider, useDemoRequest } from '@/Components/DemoRequest';
 import SiteFooter from '@/Components/SiteFooter';
 import { buttonVariants } from '@/Components/ui/button';
-import { navigation } from '@/lib/site-navigation';
+import { useNavigation } from '@/lib/site-navigation';
 import { cn } from '@/lib/utils';
 import { usePage } from '@inertiajs/react';
 import { ArrowRight, CalendarCheck, Menu, X } from 'lucide-react';
@@ -98,13 +98,16 @@ function useIsScrolled() {
 }
 
 /**
- * The link of the section crossing the middle of the screen, if any.
+ * The link of the page in view, or else of the section crossing the middle
+ * of the screen, if any.
  */
-function useCurrentSection() {
+function useCurrentLink(navigation) {
+    const { url } = usePage();
+    const page = navigation.find((item) => !item.section && item.href === url.split(/[?#]/)[0]);
     const [current, setCurrent] = useState(null);
 
     useEffect(() => {
-        const sections = navigation.map((item) => document.querySelector(item.href)).filter(Boolean);
+        const sections = navigation.map((item) => item.section && document.getElementById(item.section)).filter(Boolean);
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.filter((entry) => entry.isIntersecting).forEach((entry) => setCurrent(`#${entry.target.id}`));
@@ -117,14 +120,14 @@ function useCurrentSection() {
         return () => observer.disconnect();
     }, []);
 
-    return current;
+    return page?.href ?? current;
 }
 
 /**
  * The section links, on a soft track. A white pill slides under the link
  * being pointed at, and rests on the section in view.
  */
-function SectionNav({ current }) {
+function SectionNav({ navigation, current }) {
     const linkRefs = useRef({});
     const [pointed, setPointed] = useState(null);
     const [pill, setPill] = useState(null);
@@ -157,12 +160,12 @@ function SectionNav({ current }) {
                         linkRefs.current[item.href] = element;
                     }}
                     href={item.href}
-                    aria-current={item.href === current ? 'true' : undefined}
+                    aria-current={item.href === current ? (item.section ? 'true' : 'page') : undefined}
                     onMouseEnter={() => setPointed(item.href)}
                     onFocus={() => setPointed(item.href)}
                     onBlur={() => setPointed(null)}
                     className={cn(
-                        'relative rounded-full px-4 py-1.5 text-[0.9375rem] font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
+                        'relative rounded-full px-3 py-1.5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
                         item.href === marked ? 'text-brand-navy' : 'text-slate-600',
                     )}
                 >
@@ -177,7 +180,7 @@ function SectionNav({ current }) {
  * The menu on small screens: the section links, booking a demo and the way
  * into the app, in a card under the header.
  */
-function MobileMenu({ appLinks, onNavigate }) {
+function MobileMenu({ navigation, appLinks, onNavigate }) {
     const demoRequest = useDemoRequest();
 
     return (
@@ -228,7 +231,7 @@ function HeaderActions({ appLinks }) {
             <button
                 type="button"
                 onClick={demoRequest.open}
-                className="hidden h-11 items-center gap-2 rounded-full px-4 text-[0.9375rem] font-medium text-slate-600 transition-colors hover:bg-white/70 hover:text-brand-navy focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:flex"
+                className="hidden h-11 items-center gap-2 rounded-full px-3 text-[0.9375rem] font-medium whitespace-nowrap text-slate-600 transition-colors hover:bg-white/70 hover:text-brand-navy focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:flex lg:hidden xl:flex"
             >
                 <CalendarCheck className="size-4 text-brand-ink" />
                 Book a demo
@@ -258,7 +261,8 @@ export default function SiteLayout({ children }) {
 function SiteFrame({ children }) {
     const { appLinks } = usePage().props;
     const isScrolled = useIsScrolled();
-    const current = useCurrentSection();
+    const navigation = useNavigation();
+    const current = useCurrentLink(navigation);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     useEffect(() => {
@@ -287,7 +291,7 @@ function SiteFrame({ children }) {
                 >
                     <BrandLogo tagline={false} className="gap-2.5 [&_img]:size-10 [&>span]:text-[1.375rem]" />
 
-                    <SectionNav current={current} />
+                    <SectionNav navigation={navigation} current={current} />
 
                     <div className="flex items-center justify-end gap-1 sm:gap-2">
                         <HeaderActions appLinks={appLinks} />
@@ -304,7 +308,7 @@ function SiteFrame({ children }) {
                     </div>
                 </div>
 
-                {isMenuOpen && <MobileMenu appLinks={appLinks} onNavigate={() => setIsMenuOpen(false)} />}
+                {isMenuOpen && <MobileMenu navigation={navigation} appLinks={appLinks} onNavigate={() => setIsMenuOpen(false)} />}
             </header>
 
             <main className="flex-1">{children}</main>

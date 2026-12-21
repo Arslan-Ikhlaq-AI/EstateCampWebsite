@@ -75,4 +75,4 @@ test('the home page address with stray text stuck to it still leads to the home 
 
 test('addresses that were never pages still say so', function (string $address) {
     $this->get($address)->assertNotFound();
-})->with(['/pricing', '/.env', '/wp-login.php', '/_debug']);
+})->with(['/prices', '/.env', '/wp-login.php', '/_debug']);

@@ -50,6 +50,85 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Pricing
+    |--------------------------------------------------------------------------
+    |
+    | The plans on the pricing page, in dirhams a month without VAT. Change a
+    | price, a limit or the offer here and the whole page follows; the
+    | summary for AI assistants, public/llms.txt, is changed by hand.
+    |
+    | - rooms: the most rooms, shops and apartments of the plan, null for no limit.
+    | - includes: what the plan has beyond the modules every plan has, from
+    |   team_chat, quotations, payroll, team_setup and priority_support.
+    |
+    | The offer takes `monthly_off` and `yearly_off` percent off and ends by
+    | itself after `last_day`, in the timezone below; set it to null for none.
+    | Without an offer, a year paid at once costs `yearly_months` months.
+    |
+    | The other currencies follow the day's exchange rate, asked for every
+    | few hours from `rate_sources` (see App\Pricing\ExchangeRates).
+    |
+    */
+
+    'pricing' => [
+        'seo' => [
+            'title' => 'Pricing for camps & properties',
+            'description' => 'EstateCamp pricing: four plans by the number of rooms you run, from up to 1,000 rooms to no limit, with unlimited camps and properties. Prices in AED, USD, SAR, PKR and EUR.',
+        ],
+
+        'yearly_months' => 10,
+
+        'offer' => [
+            'monthly_off' => 30,
+            'yearly_off' => 50,
+            'last_day' => '2027-01-10',
+        ],
+
+        'rate_sources' => [
+            'https://latest.currency-api.pages.dev/v1/currencies/aed.min.json',
+            'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/aed.min.json',
+        ],
+
+        // One dirham in each currency, for when no rates could ever be fetched.
+        'fallback_rates' => [
+            'date' => '2026-12-21',
+            'rates' => ['USD' => 0.27229, 'SAR' => 1.02421, 'PKR' => 75.51, 'EUR' => 0.25489],
+        ],
+
+        'plans' => [
+            [
+                'key' => 'basic',
+                'name' => 'Basic',
+                'monthly' => 999,
+                'rooms' => 1000,
+                'includes' => [],
+            ],
+            [
+                'key' => 'professional',
+                'name' => 'Professional',
+                'monthly' => 1999,
+                'rooms' => 3000,
+                'includes' => ['team_chat', 'quotations', 'payroll'],
+            ],
+            [
+                'key' => 'business',
+                'name' => 'Business',
+                'monthly' => 4900,
+                'rooms' => 5000,
+                'includes' => ['team_chat', 'quotations', 'payroll'],
+            ],
+            [
+                'key' => 'enterprise',
+                'name' => 'Enterprise',
+                'monthly' => 10000,
+                'rooms' => null,
+                'includes' => ['team_chat', 'quotations', 'payroll', 'team_setup', 'priority_support'],
+            ],
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Demo requests
     |--------------------------------------------------------------------------
     |

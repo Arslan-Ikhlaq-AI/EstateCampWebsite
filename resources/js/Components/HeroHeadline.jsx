@@ -6,6 +6,10 @@ const WORDS = ['camps', 'properties', 'contracts', 'payments', 'your team'];
 
 const ROTATE_MS = 2600;
 
+/** A headline's accent: the serif italic with light running through it. */
+export const shimmerClassName =
+    'bg-[linear-gradient(100deg,var(--color-brand-blue)_0%,var(--color-brand-cyan)_25%,var(--color-brand-ink)_50%,var(--color-brand-cyan)_75%,var(--color-brand-blue)_100%)] bg-size-[200%_100%] bg-clip-text pe-[0.08em] font-serif text-[1.08em] font-normal tracking-normal text-transparent italic motion-safe:animate-shimmer';
+
 /**
  * One word of a headline, rising out of a blur `delay` ms after it starts
  * playing.

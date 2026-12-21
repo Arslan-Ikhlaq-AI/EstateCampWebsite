@@ -1,7 +1,8 @@
 import { useDemoRequest } from '@/Components/DemoRequest';
 import FeaturesSection from '@/Components/FeaturesSection';
-import HeroHeadline, { DrawnUnderline, Word } from '@/Components/HeroHeadline';
+import HeroHeadline, { DrawnUnderline, shimmerClassName, Word } from '@/Components/HeroHeadline';
 import ProductShowcase from '@/Components/ProductTour/ProductShowcase';
+import QuestionList, { FaqStructuredData } from '@/Components/QuestionList';
 import Reveal from '@/Components/Reveal';
 import ScoutMark, { ScoutWordmark } from '@/Components/ScoutMark';
 import ScoutSection from '@/Components/ScoutSection';
@@ -27,7 +28,6 @@ import {
     MessageCircleQuestion,
     MessagesSquare,
     PlugZap,
-    Plus,
     ShieldCheck,
 } from 'lucide-react';
 
@@ -257,10 +257,6 @@ function TeamsSection() {
     );
 }
 
-/** The serif italic accent of the section headings, with light running through it. */
-const shimmerClassName =
-    'bg-[linear-gradient(100deg,var(--color-brand-blue)_0%,var(--color-brand-cyan)_25%,var(--color-brand-ink)_50%,var(--color-brand-cyan)_75%,var(--color-brand-blue)_100%)] bg-size-[200%_100%] bg-clip-text pe-[0.08em] font-serif text-[1.08em] font-normal tracking-normal text-transparent italic motion-safe:animate-shimmer';
-
 /**
  * Common questions, numbered, each opening in place, one at a time. Beside
  * them the heading, which stays in view on wide screens, and a way to ask
@@ -325,25 +321,7 @@ function FaqSection() {
                     style={{ animationDelay: '150ms' }}
                     className="flex flex-col gap-1 self-start rounded-[1.75rem] bg-white/80 p-2 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_30px_60px_-36px_rgb(30_64_175/0.35)] ring-1 ring-slate-200/70 backdrop-blur-sm motion-safe:animate-word-in"
                 >
-                    {questions.map(({ topic, question, answer }, index) => (
-                        <details
-                            key={question}
-                            name="faq"
-                            open={index === 0}
-                            className="group details-smooth rounded-[1.25rem] transition-colors duration-300 open:bg-linear-to-br open:from-brand-mist open:via-white open:to-white open:ring-1 open:ring-brand-cyan/20 not-open:hover:bg-slate-50"
-                        >
-                            <summary className="flex cursor-pointer list-none items-start gap-4 rounded-[1.25rem] px-4 py-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:gap-5 sm:px-5 sm:py-5 [&::-webkit-details-marker]:hidden">
-                                <span className="flex-1">
-                                    <span className="block text-[11px] font-semibold tracking-[0.14em] text-slate-400 uppercase transition-colors duration-300 group-open:text-brand-ink">{topic}</span>
-                                    <span className="mt-1 block font-display text-[1.0625rem] font-semibold text-pretty text-slate-900">{question}</span>
-                                </span>
-                                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-500 transition duration-300 group-open:rotate-45 group-open:bg-brand-royal group-open:text-white group-open:shadow-md group-open:shadow-brand-royal/25">
-                                    <Plus className="size-4" />
-                                </span>
-                            </summary>
-                            <p className="px-4 pb-5 text-pretty text-slate-600 opacity-0 transition-opacity delay-100 duration-500 group-open:opacity-100 sm:ps-5 sm:pe-16">{answer}</p>
-                        </details>
-                    ))}
+                    <QuestionList questions={questions} />
                 </Reveal>
             </div>
         </section>
@@ -519,24 +497,6 @@ function ClosingSection() {
     );
 }
 
-/**
- * The questions and their answers as schema.org data, for search engines
- * and AI assistants.
- */
-function FaqStructuredData() {
-    const data = {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: questions.map(({ question, answer }) => ({
-            '@type': 'Question',
-            name: question,
-            acceptedAnswer: { '@type': 'Answer', text: answer },
-        })),
-    };
-
-    return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
-}
-
 export default function Home() {
     // The name and description search engines show, set in config/estatecamp.php.
     const { meta } = usePage().props;
@@ -547,7 +507,7 @@ export default function Home() {
                 <meta head-key="description" name="description" content={meta.description} />
             </Head>
 
-            <FaqStructuredData />
+            <FaqStructuredData questions={questions} />
             <Hero />
             <StorySection />
             <ScoutSection />
