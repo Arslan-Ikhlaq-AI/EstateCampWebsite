@@ -1,0 +1,43 @@
+# Version control, editors and agents
+.git
+.claude
+.codex
+.cursor
+.idea
+.vscode
+.zed
+.phpactor.json
+
+# Secrets: the container takes its settings from environment variables
+.env
+.env.*
+auth.json
+
+# Dependencies, installed inside the image
+node_modules
+vendor
+
+# Build output, rebuilt inside the image (public/hot would point Laravel at a Vite dev server)
+public/build
+public/hot
+public/fonts-manifest.dev.json
+bootstrap/ssr
+bootstrap/cache/*.php
+
+# Local runtime files
+database/database.sqlite
+storage/logs/*
+storage/pail
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/testing/*
+storage/framework/views/*
+**/*.log
+
+# Not needed to run the site
+tests
+phpunit.xml
+.phpunit.cache
+.phpunit.result.cache
+Dockerfile
+.dockerignore
