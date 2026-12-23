@@ -51,7 +51,7 @@ Permissions are set page by page: what each person may open and change, and whol
 
 ## Pricing
 
-Four plans by the number of rooms a company runs; a shop or an apartment counts as one room. Camps and properties are unlimited in every plan. Prices are in AED without VAT, with no setup fee; the pricing page also shows them in USD, SAR, PKR and EUR at the day's exchange rate. Until 10 January 2027 there is 30% off when paid monthly and 50% off when paid yearly. Details: https://estatecamp.com/pricing
+Four plans by the number of rooms a company runs; a shop or an apartment counts as one room. Camps and properties are unlimited in every plan. Prices are in AED without VAT, with no setup fee; the pricing page also shows them in USD, SAR, PKR and EUR at the day's exchange rate. Every plan is free for the first month after sign-up. Until 10 January 2027 there is 30% off when paid monthly and 50% off when paid yearly. Details: https://estatecamp.com/pricing
 
 - Basic: AED 999 a month, up to 1,000 rooms.
 - Professional: AED 1,999 a month, 1,001 to 3,000 rooms, with team chat, quotations and staff & payroll.

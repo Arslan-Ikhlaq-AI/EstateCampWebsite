@@ -76,3 +76,46 @@ test('the home page address with stray text stuck to it still leads to the home 
 test('addresses that were never pages still say so', function (string $address) {
     $this->get($address)->assertNotFound();
 })->with(['/prices', '/.env', '/wp-login.php', '/_debug']);
+
+test('the home page offers the free first month every plan starts with', function () {
+    config(['estatecamp.pricing.free_months' => 1]);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->where('freeMonths', 1));
+});
+
+test('the site offers no how to use video until its address is set', function () {
+    config(['estatecamp.walkthrough.url' => null]);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->where('walkthrough', null))
+        ->assertDontSee('"VideoObject"', false);
+});
+
+test('every page of the site can play the how to use video, and the home page tells search engines about it', function () {
+    config(['estatecamp.walkthrough.url' => '/storage/videos/how-estatecamp-works.mp4']);
+
+    $this->get('https://estatecamp.test/')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('walkthrough.url', '/storage/videos/how-estatecamp-works.mp4')
+            ->where('walkthrough.embedUrl', null)
+            ->where('walkthrough.poster', config('estatecamp.walkthrough.poster'))
+            ->where('walkthrough.seconds', config('estatecamp.walkthrough.seconds')))
+        ->assertSee('"@type":"VideoObject"', false)
+        ->assertSee('"contentUrl":"https://estatecamp.test/storage/videos/how-estatecamp-works.mp4"', false)
+        ->assertSee('"duration":"PT7M58S"', false);
+
+    $this->get(route('pricing'))
+        ->assertInertia(fn (Assert $page) => $page->where('walkthrough.url', '/storage/videos/how-estatecamp-works.mp4'));
+});
+
+test('the how to use video plays in YouTube’s own player when it is a YouTube link', function () {
+    config(['estatecamp.walkthrough.url' => 'https://youtu.be/dQw4w9WgXcQ']);
+
+    $this->get(route('home'))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('walkthrough.embedUrl', 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1'));
+});

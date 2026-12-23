@@ -25,22 +25,97 @@ class HomeController extends Controller
                 'title' => $seo['title'],
                 'description' => $seo['description'],
             ],
+            'freeMonths' => (int) config('estatecamp.pricing.free_months'),
         ])->withViewData('seo', [
             'title' => $seo['title'],
             'description' => $seo['description'],
             'url' => $url,
             'image' => url($seo['image']),
-            'structuredData' => $this->structuredData($url, $seo),
+            'structuredData' => $this->structuredData($url, $seo, self::walkthrough()),
         ]);
     }
 
     /**
-     * What EstateCamp is, as schema.org data: the company, the website and the software.
+     * The "How to use" video, or null when it has no address: where it
+     * plays, its poster and its length. `embedUrl` is the address of
+     * YouTube's, Vimeo's or Google Drive's own player for a link to one of
+     * theirs, and null for a video file.
      *
-     * @param  array{title: string, description: string, image: string, logo: string}  $seo
+     * @return array{url: string, embedUrl: ?string, poster: string, seconds: int, published: string}|null
+     */
+    public static function walkthrough(): ?array
+    {
+        $video = config('estatecamp.walkthrough');
+        $url = trim((string) $video['url']);
+
+        if ($url === '') {
+            return null;
+        }
+
+        return [
+            'url' => $url,
+            'embedUrl' => self::embedUrlOf($url),
+            'poster' => $video['poster'],
+            'seconds' => (int) $video['seconds'],
+            'published' => $video['published'],
+        ];
+    }
+
+    /**
+     * The address of the player for a YouTube, Vimeo or Google Drive link,
+     * or null when `$url` is not one of theirs.
+     */
+    private static function embedUrlOf(string $url): ?string
+    {
+        $players = [
+            '~^https?://(?:www\.|m\.)?youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)([\w-]{6,})~i' => 'https://www.youtube-nocookie.com/embed/%s?rel=0&modestbranding=1',
+            '~^https?://youtu\.be/([\w-]{6,})~i' => 'https://www.youtube-nocookie.com/embed/%s?rel=0&modestbranding=1',
+            '~^https?://(?:www\.)?youtube-nocookie\.com/embed/([\w-]{6,})~i' => 'https://www.youtube-nocookie.com/embed/%s?rel=0&modestbranding=1',
+            '~^https?://(?:www\.|player\.)?vimeo\.com/(?:video/)?(\d+)~i' => 'https://player.vimeo.com/video/%s',
+            '~^https?://drive\.google\.com/(?:file/d/|open\?id=)([\w-]+)~i' => 'https://drive.google.com/file/d/%s/preview',
+        ];
+
+        foreach ($players as $pattern => $player) {
+            if (preg_match($pattern, $url, $match) === 1) {
+                return sprintf($player, $match[1]);
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * The "How to use" video as schema.org data.
+     *
+     * @param  array{url: string, embedUrl: ?string, poster: string, seconds: int, published: string}  $video
      * @return array<string, mixed>
      */
-    private function structuredData(string $url, array $seo): array
+    private function videoData(string $url, array $video): array
+    {
+        return array_filter([
+            '@type' => 'VideoObject',
+            '@id' => $url.'#video',
+            'name' => 'How EstateCamp works',
+            'description' => 'How to use EstateCamp, from setting up a company to the payment sheet, contracts, renewals, maintenance, quotations, reports, team chat and ECScout AI.',
+            'thumbnailUrl' => url($video['poster']),
+            'uploadDate' => $video['published'],
+            'duration' => sprintf('PT%dM%dS', intdiv($video['seconds'], 60), $video['seconds'] % 60),
+            'contentUrl' => $video['embedUrl'] === null ? url($video['url']) : null,
+            'embedUrl' => $video['embedUrl'],
+            'inLanguage' => 'en',
+            'publisher' => ['@id' => $url.'#organization'],
+        ], fn (mixed $value) => $value !== null);
+    }
+
+    /**
+     * What EstateCamp is, as schema.org data: the company, the website, the
+     * software and, when there is one, the video on how to use it.
+     *
+     * @param  array{title: string, description: string, image: string, logo: string}  $seo
+     * @param  array<string, mixed>|null  $walkthrough
+     * @return array<string, mixed>
+     */
+    private function structuredData(string $url, array $seo, ?array $walkthrough): array
     {
         $name = config('app.name');
 
@@ -93,6 +168,7 @@ class HomeController extends Controller
                     ],
                     'publisher' => ['@id' => $url.'#organization'],
                 ],
+                ...($walkthrough === null ? [] : [$this->videoData($url, $walkthrough)]),
             ],
         ];
     }

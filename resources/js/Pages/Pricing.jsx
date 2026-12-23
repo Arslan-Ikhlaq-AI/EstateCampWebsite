@@ -5,7 +5,7 @@ import { buttonVariants } from '@/Components/ui/button';
 import SiteLayout from '@/Layouts/SiteLayout';
 import { cn } from '@/lib/utils';
 import { Head, usePage } from '@inertiajs/react';
-import { BedDouble, Check, Minus, Tag } from 'lucide-react';
+import { BedDouble, Check, Gift, Minus, Tag } from 'lucide-react';
 import { useId, useState } from 'react';
 
 /** The currencies to see the prices in, in the order of their tabs. The plans are priced in dirhams. */
@@ -39,6 +39,9 @@ const CORE = [
 ];
 
 const number = (value) => value.toLocaleString('en-US');
+
+/** The free months every plan starts with, in words: "1 month" or "2 months". */
+const freeLabel = (months) => (months === 1 ? '1 month' : `${months} months`);
 
 /** A day such as 2027-01-10 as "10 January", with its year when asked. */
 const dayLabel = (day, withYear = false) =>
@@ -106,7 +109,7 @@ function OfferBanner({ offer }) {
  */
 function PlanCard({ plan, previous, isYearly, money, isMain }) {
     const { appLinks, pricing } = usePage().props;
-    const { offer, yearlyMonths } = pricing;
+    const { offer, yearlyMonths, freeMonths } = pricing;
     const price = isYearly ? plan.yearly.perMonth : plan.monthly.now;
     const isReduced = price < plan.monthly.full;
     const saving = offer ? `${isYearly ? offer.yearlyOff : offer.monthlyOff}% off` : `${12 - yearlyMonths} months free`;
@@ -126,9 +129,22 @@ function PlanCard({ plan, previous, isYearly, money, isMain }) {
                     : 'bg-white text-slate-900 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_30px_60px_-40px_rgb(30_64_175/0.4)] ring-1 ring-slate-200/80',
             )}
         >
-            <h2 id={`plan-${plan.key}`} className={cn('font-display text-2xl font-extrabold tracking-[-0.03em]', !isMain && 'text-brand-navy')}>
-                {plan.name}
-            </h2>
+            <div className="flex items-center justify-between gap-3">
+                <h2 id={`plan-${plan.key}`} className={cn('font-display text-2xl font-extrabold tracking-[-0.03em]', !isMain && 'text-brand-navy')}>
+                    {plan.name}
+                </h2>
+                {freeMonths > 0 && (
+                    <span
+                        className={cn(
+                            'flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.8125rem] font-bold whitespace-nowrap',
+                            isMain ? 'bg-brand-sun text-brand-navy' : 'bg-[#fdeebd] text-gold-ink ring-1 ring-brand-sun/70',
+                        )}
+                    >
+                        <Gift aria-hidden="true" className="size-3.5" />
+                        {freeLabel(freeMonths)} free
+                    </span>
+                )}
+            </div>
             <p className={cn('mt-3 flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-semibold', isMain ? 'bg-white/12' : 'bg-brand-mist text-brand-navy')}>
                 <BedDouble aria-hidden="true" className={cn('size-5 shrink-0', isMain ? 'text-brand-sun' : 'text-brand-ink')} />
                 {rooms} rooms
@@ -151,7 +167,10 @@ function PlanCard({ plan, previous, isYearly, money, isMain }) {
                 {money(price)}
             </p>
             <p className={cn('mt-1 font-medium', quiet)}>a month</p>
-            <p className={cn('mt-1 text-sm', quiet)}>{isYearly ? `${money(plan.yearly.now)} paid once a year` : 'paid every month'}</p>
+            <p className={cn('mt-1 text-sm', quiet)}>
+                {isYearly ? `${money(plan.yearly.now)} paid once a year` : 'paid every month'}
+                {freeMonths > 0 && `, after your free ${freeMonths === 1 ? 'month' : 'months'}`}
+            </p>
 
             <a
                 href={`${appLinks.getStarted}?plan=${plan.key}&billing=${isYearly ? 'yearly' : 'monthly'}`}
@@ -242,8 +261,13 @@ function ComparisonTable({ plans }) {
 }
 
 /** The questions on price. */
-function pricingQuestions({ offer, yearlyMonths, plans }) {
+function pricingQuestions({ offer, yearlyMonths, freeMonths, plans }) {
     return [
+        freeMonths > 0 && {
+            topic: 'Free month',
+            question: freeMonths === 1 ? 'Is the first month free?' : `Are the first ${freeMonths} months free?`,
+            answer: `Yes. Every plan is free for the first ${freeLabel(freeMonths)}, from the day you sign up. You pay for your month or year only after that.`,
+        },
         {
             topic: 'Rooms',
             question: 'What counts as a room?',
@@ -280,12 +304,12 @@ function pricingQuestions({ offer, yearlyMonths, plans }) {
             question: 'Is there a setup fee, and is VAT included?',
             answer: 'There is no setup fee. Prices do not include VAT.',
         },
-    ];
+    ].filter(Boolean);
 }
 
 export default function Pricing() {
     const { meta, pricing } = usePage().props;
-    const { offer, yearlyMonths, plans, exchange } = pricing;
+    const { offer, yearlyMonths, freeMonths, plans, exchange } = pricing;
     const [isYearly, setIsYearly] = useState(true);
     const [currency, setCurrency] = useState('AED');
     const questions = pricingQuestions(pricing);
@@ -315,6 +339,12 @@ export default function Pricing() {
                     <p className="mx-auto mt-5 max-w-2xl text-lg text-pretty text-slate-600 sm:text-xl">
                         Count your rooms and choose the plan for that number. Camps and properties are unlimited.
                     </p>
+                    {freeMonths > 0 && (
+                        <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-semibold text-brand-navy shadow-[0_1px_3px_rgb(0_8_81/0.12),0_8px_20px_-8px_rgb(0_8_81/0.2)] ring-1 ring-brand-navy/[0.07]">
+                            <Gift aria-hidden="true" className="size-5 text-gold-ink" />
+                            Every plan is free for the first {freeLabel(freeMonths).replace(/^1 /, '')}
+                        </p>
+                    )}
                 </div>
 
                 {offer && (
@@ -356,7 +386,7 @@ export default function Pricing() {
                     ))}
                 </div>
                 <p className="mt-6 text-center text-sm text-pretty text-slate-600">
-                    Prices do not include VAT. There is no setup fee.
+                    Prices do not include VAT. There is no setup fee.{freeMonths > 0 && ` The first ${freeMonths === 1 ? 'month is' : `${freeMonths} months are`} free on every plan.`}
                     {currency !== 'AED' && ` Converted from AED at the rate of ${dayLabel(exchange.date, true)}.`}
                 </p>
             </section>

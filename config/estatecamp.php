@@ -50,6 +50,29 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | How to use video
+    |--------------------------------------------------------------------------
+    |
+    | The product guide that "How to use" in the site's menu plays over the
+    | page. The address can be a YouTube, Vimeo or Google Drive link, played
+    | in that site's own player, or a video file (an .mp4). Leave it empty
+    | and the menu offers "Book a demo" in its place.
+    |
+    | The rest describes the video at that address: its poster (under
+    | public/), its length in seconds and the day it was published. Change
+    | them with the video.
+    |
+    */
+
+    'walkthrough' => [
+        'url' => env('ESTATECAMP_WALKTHROUGH_VIDEO_URL'),
+        'poster' => '/videos/how-estatecamp-works-poster.webp',
+        'seconds' => 478,
+        'published' => '2026-12-23',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Pricing
     |--------------------------------------------------------------------------
     |
@@ -77,6 +100,9 @@ return [
         ],
 
         'yearly_months' => 10,
+
+        // Every plan starts with this many months free; the first payment is due after them.
+        'free_months' => 1,
 
         'offer' => [
             'monthly_off' => 30,

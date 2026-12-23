@@ -20,6 +20,7 @@ import {
     Check,
     Crown,
     FileText,
+    Gift,
     HardHat,
     IdCard,
     Languages,
@@ -61,7 +62,10 @@ const teamPromises = [
     { icon: Languages, title: 'Arabic & English', text: 'Everyone works in their own language, with Arabic laid out right to left.' },
 ];
 
-const questions = [
+/** The free months every plan starts with, in words: "first month" or "first 2 months". */
+const freePeriod = (months) => (months === 1 ? 'first month' : `first ${months} months`);
+
+const questions = (freeMonths) => [
     {
         topic: 'ECScout AI',
         question: 'What can ECScout AI see and change?',
@@ -90,7 +94,7 @@ const questions = [
     {
         topic: 'Getting started',
         question: 'How do we get started?',
-        answer: 'Press Get started to set up your company, or book a demo and our team will walk you through EstateCamp with your own camps in mind.',
+        answer: `Press Get started to set up your company, or book a demo and our team will walk you through EstateCamp with your own camps in mind.${freeMonths > 0 ? ` Every plan is free for the ${freePeriod(freeMonths)}, and there is nothing to pay when you sign up.` : ''}`,
     },
 ];
 
@@ -104,6 +108,33 @@ function DemoButton({ className, children }) {
         <button type="button" aria-haspopup="dialog" onClick={demoRequest.open} className={className}>
             {children}
         </button>
+    );
+}
+
+/**
+ * The free first month, under the hero's buttons: a quiet line with a gold
+ * hairline rather than a banner, leading on to the prices.
+ */
+function FreeMonthNote({ freeMonths }) {
+    return (
+        <a
+            href={route('pricing')}
+            className="group mt-6 inline-flex max-w-full items-center gap-3 rounded-full border border-transparent py-1 ps-1 pe-4 text-start text-sm text-slate-600 shadow-[0_10px_28px_-16px_rgb(138_90_0/0.45)] backdrop-blur-md transition duration-300 [background:linear-gradient(rgb(255_255_255/0.86),rgb(255_255_255/0.86))_padding-box,linear-gradient(115deg,rgb(245_180_21/0.65),rgb(248_225_160/0.5)_55%,rgb(30_64_175/0.18))_border-box] hover:-translate-y-px hover:shadow-[0_14px_32px_-14px_rgb(138_90_0/0.5)] motion-safe:animate-word-in motion-safe:[animation-delay:860ms] sm:mt-7"
+        >
+            <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-linear-to-br from-[#fdeebd] to-brand-sun text-gold-ink ring-1 ring-gold/40">
+                <Gift className="size-4" />
+            </span>
+            <span className="leading-snug">
+                Your <span className="font-serif text-[1.0625em] text-gold-ink italic">{freePeriod(freeMonths)}</span> is{' '}
+                <span className="font-semibold text-brand-navy">free on every plan</span>
+                <span className="hidden text-slate-500 sm:inline"> · nothing to pay when you sign up</span>
+            </span>
+            <span aria-hidden="true" className="hidden h-4 w-px bg-slate-300/80 md:block" />
+            <span className="hidden items-center gap-1 font-semibold whitespace-nowrap text-brand-royal md:flex">
+                See pricing
+                <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180" />
+            </span>
+        </a>
     );
 }
 
@@ -143,7 +174,7 @@ function HeroPill() {
 }
 
 function Hero() {
-    const { appLinks } = usePage().props;
+    const { appLinks, freeMonths } = usePage().props;
 
     return (
         <section id="product" className="relative scroll-mt-24 overflow-x-clip px-5 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-28 lg:pt-16">
@@ -176,6 +207,8 @@ function Hero() {
                         Book a demo
                     </DemoButton>
                 </div>
+
+                {freeMonths > 0 && <FreeMonthNote freeMonths={freeMonths} />}
             </div>
 
             <ProductShowcase className="mx-auto mt-8 max-w-6xl motion-safe:animate-word-in motion-safe:[animation-delay:900ms] sm:mt-10" />
@@ -263,7 +296,7 @@ function TeamsSection() {
  * the team anything else.
  */
 function FaqSection() {
-    const { appLinks } = usePage().props;
+    const { appLinks, freeMonths } = usePage().props;
 
     return (
         <section id="faq" aria-labelledby="faq-title" className="relative isolate scroll-mt-24 overflow-hidden bg-white">
@@ -321,7 +354,7 @@ function FaqSection() {
                     style={{ animationDelay: '150ms' }}
                     className="flex flex-col gap-1 self-start rounded-[1.75rem] bg-white/80 p-2 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_30px_60px_-36px_rgb(30_64_175/0.35)] ring-1 ring-slate-200/70 backdrop-blur-sm motion-safe:animate-word-in"
                 >
-                    <QuestionList questions={questions} />
+                    <QuestionList questions={questions(freeMonths)} />
                 </Reveal>
             </div>
         </section>
@@ -400,7 +433,7 @@ function ClosingMoments() {
  * few moments from the app floating on the other.
  */
 function ClosingSection() {
-    const { appLinks } = usePage().props;
+    const { appLinks, freeMonths } = usePage().props;
 
     return (
         <section aria-labelledby="closing-title" className="bg-white px-3 pb-20 sm:px-5 sm:pb-28">
@@ -457,7 +490,14 @@ function ClosingSection() {
                             </Word>
                         </h2>
                         <p className="mx-auto mt-5 max-w-xl text-lg text-pretty text-white/80 motion-safe:animate-word-in lg:mx-0" style={{ animationDelay: '460ms' }}>
-                            Book a demo with our team, or start setting up your company today.
+                            Book a demo with our team, or start setting up your company today
+                            {freeMonths > 0 ? (
+                                <>
+                                    , with your <span className="font-semibold text-brand-sun">{freePeriod(freeMonths)} free</span>.
+                                </>
+                            ) : (
+                                '.'
+                            )}
                         </p>
 
                         <div
@@ -481,7 +521,7 @@ function ClosingSection() {
                             className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-sm text-white/75 motion-safe:animate-word-in lg:justify-start"
                             style={{ animationDelay: '700ms' }}
                         >
-                            {promises.map(({ icon: Icon, label }) => (
+                            {[...(freeMonths > 0 ? [{ icon: Gift, label: `${freePeriod(freeMonths).replace(/^first /, 'First ')} free on every plan` }] : []), ...promises].map(({ icon: Icon, label }) => (
                                 <li key={label} className="flex items-center gap-2">
                                     <Icon className="size-4 text-brand-sun" />
                                     {label}
@@ -499,7 +539,8 @@ function ClosingSection() {
 
 export default function Home() {
     // The name and description search engines show, set in config/estatecamp.php.
-    const { meta } = usePage().props;
+    const { meta, freeMonths } = usePage().props;
+    const homeQuestions = questions(freeMonths);
 
     return (
         <SiteLayout>
@@ -507,7 +548,7 @@ export default function Home() {
                 <meta head-key="description" name="description" content={meta.description} />
             </Head>
 
-            <FaqStructuredData questions={questions} />
+            <FaqStructuredData questions={homeQuestions} />
             <Hero />
             <StorySection />
             <ScoutSection />

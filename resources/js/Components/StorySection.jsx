@@ -1,8 +1,9 @@
 import { DrawnUnderline, Word } from '@/Components/HeroHeadline';
 import Reveal from '@/Components/Reveal';
+import VideoDialog from '@/Components/VideoDialog';
 import { cn } from '@/lib/utils';
-import { BellRing, ChartNoAxesColumn, Check, FileSpreadsheet, Play, Search, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { BellRing, ChartNoAxesColumn, Check, FileSpreadsheet, Play, Search } from 'lucide-react';
+import { useState } from 'react';
 
 /** The film, its poster and its captions, in public/videos. */
 const STORY_VIDEO = {
@@ -216,58 +217,6 @@ function FilmCard({ onPlay, className }) {
     );
 }
 
-/**
- * The film, in a dialog over the page. Built on the native dialog, so
- * focus, Escape and the backdrop come from the browser; it plays when
- * opened and pauses when closed.
- */
-function FilmDialog({ open, onClose }) {
-    const dialogRef = useRef(null);
-    const videoRef = useRef(null);
-
-    useEffect(() => {
-        const dialog = dialogRef.current;
-
-        if (open && !dialog.open) {
-            dialog.showModal();
-            videoRef.current?.play().catch(() => {});
-        }
-
-        if (!open && dialog.open) {
-            dialog.close();
-        }
-    }, [open]);
-
-    return (
-        <dialog
-            ref={dialogRef}
-            aria-label="The EstateCamp story"
-            onClose={() => {
-                videoRef.current?.pause();
-                onClose();
-            }}
-            onClick={(event) => event.target === event.currentTarget && dialogRef.current.close()}
-            className="m-auto max-h-none w-[min(72rem,calc(100vw-1.5rem))] max-w-none scale-96 overflow-visible bg-transparent p-0 opacity-0 transition-[opacity,scale,display,overlay] transition-discrete duration-300 ease-out backdrop:bg-brand-navy/0 backdrop:transition-[background-color,backdrop-filter,display,overlay] backdrop:transition-discrete backdrop:duration-300 open:scale-100 open:opacity-100 open:backdrop:bg-brand-navy/70 open:backdrop:backdrop-blur-sm starting:open:scale-96 starting:open:opacity-0 starting:open:backdrop:bg-brand-navy/0 starting:open:backdrop:backdrop-blur-none"
-        >
-            <div className="flex justify-end pb-3">
-                <button
-                    type="button"
-                    onClick={() => dialogRef.current.close()}
-                    className="grid size-10 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/25 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-                >
-                    <X className="size-4.5" />
-                    <span className="sr-only">Close</span>
-                </button>
-            </div>
-            <div className="overflow-hidden rounded-[1.25rem] bg-brand-navy shadow-2xl ring-1 ring-white/10 sm:rounded-[1.75rem]">
-                <video ref={videoRef} src={STORY_VIDEO.src} poster={STORY_VIDEO.poster} controls playsInline preload="none" className="block aspect-video w-full">
-                    <track kind="captions" src={STORY_VIDEO.captions} srcLang="en" label="English" />
-                </video>
-            </div>
-        </dialog>
-    );
-}
-
 const columns = [
     {
         tone: 'bg-slate-400',
@@ -362,7 +311,14 @@ export default function StorySection() {
                 </Reveal>
             </div>
 
-            <FilmDialog open={isPlaying} onClose={() => setIsPlaying(false)} />
+            <VideoDialog
+                open={isPlaying}
+                onClose={() => setIsPlaying(false)}
+                label="The EstateCamp story"
+                src={STORY_VIDEO.src}
+                poster={STORY_VIDEO.poster}
+                captions={STORY_VIDEO.captions}
+            />
         </section>
     );
 }

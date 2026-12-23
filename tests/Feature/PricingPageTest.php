@@ -11,7 +11,7 @@ beforeEach(function () {
     Http::fake(['*' => Http::response(['date' => '2026-12-21', 'aed' => ['usd' => 0.2723, 'sar' => 1.0242, 'pkr' => 75.5, 'eur' => 0.2549]])]);
 });
 
-test('the pricing page takes 30% off a month and 50% off a year while the offer runs', function () {
+test('the pricing page gives the first month free and takes 30% off a month and 50% off a year while the offer runs', function () {
     $this->get(route('pricing'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
@@ -21,6 +21,7 @@ test('the pricing page takes 30% off a month and 50% off a year while the offer 
             ->where('pricing.plans.0.yearly', ['full' => 11988, 'now' => 5994, 'perMonth' => 500])
             ->where('pricing.plans.3.monthly', ['full' => 10000, 'now' => 7000])
             ->where('pricing.offer.daysLeft', 20)
+            ->where('pricing.freeMonths', 1)
             ->where('pricing.exchange.rates.PKR', 75.5))
         ->assertSee('"price":699,"priceCurrency":"AED"', false)
         ->assertSee('"validThrough":"2027-01-10"', false);

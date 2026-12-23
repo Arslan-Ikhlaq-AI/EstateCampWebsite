@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Enums\DemoRequestStatus;
+use App\Http\Controllers\HomeController;
 use App\Models\DemoRequest;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -48,6 +49,8 @@ class HandleInertiaRequests extends Middleware
                 'getStarted' => $appUrl.'/get-started',
                 'terms' => $appUrl.'/terms',
             ],
+            // The video "How to use" in the site's menu plays, or null for none.
+            'walkthrough' => fn (): ?array => $request->routeIs('admin.*') ? null : HomeController::walkthrough(),
             // The addresses people can write to, shown in the site's footer.
             'contactEmails' => [
                 'contact' => config('estatecamp.contact.email'),

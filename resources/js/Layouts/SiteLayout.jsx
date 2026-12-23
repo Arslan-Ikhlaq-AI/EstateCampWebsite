@@ -1,11 +1,12 @@
 import BrandLogo from '@/Components/BrandLogo';
 import { DemoRequestProvider, useDemoRequest } from '@/Components/DemoRequest';
 import SiteFooter from '@/Components/SiteFooter';
+import VideoDialog from '@/Components/VideoDialog';
 import { buttonVariants } from '@/Components/ui/button';
 import { useNavigation } from '@/lib/site-navigation';
 import { cn } from '@/lib/utils';
 import { usePage } from '@inertiajs/react';
-import { ArrowRight, CalendarCheck, Menu, X } from 'lucide-react';
+import { ArrowRight, CalendarCheck, Menu, Play, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 /**
@@ -180,7 +181,7 @@ function SectionNav({ navigation, current }) {
  * The menu on small screens: the section links, booking a demo and the way
  * into the app, in a card under the header.
  */
-function MobileMenu({ navigation, appLinks, onNavigate }) {
+function MobileMenu({ navigation, appLinks, hasVideo, onPlayVideo, onNavigate }) {
     const demoRequest = useDemoRequest();
 
     return (
@@ -206,11 +207,19 @@ function MobileMenu({ navigation, appLinks, onNavigate }) {
                     type="button"
                     onClick={() => {
                         onNavigate();
-                        demoRequest.open();
+                        hasVideo ? onPlayVideo() : demoRequest.open();
                     }}
+                    aria-haspopup="dialog"
                     className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'rounded-full')}
                 >
-                    Book a demo
+                    {hasVideo ? (
+                        <>
+                            <PlayBadge />
+                            How to use
+                        </>
+                    ) : (
+                        'Book a demo'
+                    )}
                 </button>
                 <a href={appLinks.getStarted} className={cn(buttonVariants({ variant: 'brand', size: 'lg' }), 'rounded-full')}>
                     Get started
@@ -220,21 +229,41 @@ function MobileMenu({ navigation, appLinks, onNavigate }) {
     );
 }
 
+/** The small round play mark beside "How to use". */
+function PlayBadge() {
+    return (
+        <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-linear-to-br from-brand-cyan to-brand-royal text-white shadow-sm shadow-brand-royal/30">
+            <Play className="size-2.5 translate-x-px fill-current" />
+        </span>
+    );
+}
+
 /**
- * The header's ways in: booking a demo, and getting started in the app.
+ * The header's ways in: the video on how to use EstateCamp (or, without
+ * one, booking a demo), and getting started in the app.
  */
-function HeaderActions({ appLinks }) {
+function HeaderActions({ appLinks, hasVideo, onPlayVideo }) {
     const demoRequest = useDemoRequest();
 
     return (
         <>
             <button
                 type="button"
-                onClick={demoRequest.open}
-                className="hidden h-11 items-center gap-2 rounded-full px-3 text-[0.9375rem] font-medium whitespace-nowrap text-slate-600 transition-colors hover:bg-white/70 hover:text-brand-navy focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:flex lg:hidden xl:flex"
+                onClick={hasVideo ? onPlayVideo : demoRequest.open}
+                aria-haspopup="dialog"
+                className="group hidden h-11 items-center gap-2 rounded-full px-3 text-[0.9375rem] font-medium whitespace-nowrap text-slate-600 transition-colors hover:bg-white/70 hover:text-brand-navy focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:flex lg:hidden xl:flex"
             >
-                <CalendarCheck className="size-4 text-brand-ink" />
-                Book a demo
+                {hasVideo ? (
+                    <>
+                        <PlayBadge />
+                        How to use
+                    </>
+                ) : (
+                    <>
+                        <CalendarCheck className="size-4 text-brand-ink" />
+                        Book a demo
+                    </>
+                )}
             </button>
             <a href={appLinks.getStarted} className={cn(buttonVariants({ variant: 'brand' }), 'group hidden h-11 rounded-full ps-5 pe-4 text-[0.9375rem] sm:inline-flex')}>
                 Get started
@@ -259,11 +288,13 @@ export default function SiteLayout({ children }) {
 }
 
 function SiteFrame({ children }) {
-    const { appLinks } = usePage().props;
+    const { appLinks, walkthrough: video } = usePage().props;
     const isScrolled = useIsScrolled();
     const navigation = useNavigation();
     const current = useCurrentLink(navigation);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isVideoOpen, setIsVideoOpen] = useState(false);
+    const playVideo = () => setIsVideoOpen(true);
 
     useEffect(() => {
         if (!isMenuOpen) {
@@ -294,7 +325,7 @@ function SiteFrame({ children }) {
                     <SectionNav navigation={navigation} current={current} />
 
                     <div className="flex items-center justify-end gap-1 sm:gap-2">
-                        <HeaderActions appLinks={appLinks} />
+                        <HeaderActions appLinks={appLinks} hasVideo={Boolean(video)} onPlayVideo={playVideo} />
                         <button
                             type="button"
                             aria-expanded={isMenuOpen}
@@ -308,12 +339,23 @@ function SiteFrame({ children }) {
                     </div>
                 </div>
 
-                {isMenuOpen && <MobileMenu navigation={navigation} appLinks={appLinks} onNavigate={() => setIsMenuOpen(false)} />}
+                {isMenuOpen && <MobileMenu navigation={navigation} appLinks={appLinks} hasVideo={Boolean(video)} onPlayVideo={playVideo} onNavigate={() => setIsMenuOpen(false)} />}
             </header>
 
             <main className="flex-1">{children}</main>
 
             <SiteFooter />
+
+            {video && (
+                <VideoDialog
+                    open={isVideoOpen}
+                    onClose={() => setIsVideoOpen(false)}
+                    label="How to use EstateCamp"
+                    src={video.embedUrl ? undefined : video.url}
+                    poster={video.poster}
+                    embedUrl={video.embedUrl}
+                />
+            )}
         </div>
     );
 }

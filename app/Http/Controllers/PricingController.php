@@ -29,6 +29,7 @@ class PricingController extends Controller
                 'plans' => $plans,
                 'offer' => $offer,
                 'yearlyMonths' => config('estatecamp.pricing.yearly_months'),
+                'freeMonths' => config('estatecamp.pricing.free_months'),
                 'exchange' => $exchangeRates->latest(),
             ],
         ])->withViewData('seo', [
